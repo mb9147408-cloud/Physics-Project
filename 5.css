@@ -1,0 +1,452 @@
+:root {
+  --bg-page: #F4F8FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAF2F8;
+  --text-main: #0F2A43;
+  --text-muted: #5F7385;
+  --border: #D6E4EE;
+  --primary: #0B6FA4;
+  --primary-light: #E3F0F8;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+  --warn-bg: #FFF7E6;
+  --warn-border: #F5A623;
+  --shadow: 0 12px 30px rgba(11, 60, 100, 0.10);
+}
+body:has(#darkModeToggle:checked) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    url("bg-digital-light.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-light);
+  line-height: 1.75;
+  transition: color 0.25s ease;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Cairo", system-ui, sans-serif; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(180deg, rgba(5, 17, 36, 0.55) 0%, rgba(5, 17, 36, 0.72) 100%),
+    url("bg-digital.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-light);
+  line-height: 1.75;
+  transition: color 0.25s ease;
+}
+.state-input { display: none; }
+.container { width: min(1180px, 92%); margin-inline: auto; }
+
+.topbar { background: #526C82; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: grid; place-items: center; font-size: 1.15rem; }
+.brand-title { font-weight: 900; font-size: 1.1rem; color: #EAF2F8; }
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-btn { text-decoration: none; background: transparent; color: #EAF2F8; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; transition: 0.2s ease; }
+.nav-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+.nav-btn.active { background: var(--primary-light); color: var(--primary); }
+.nav-fa-lbl { color: var(--danger); }
+
+.mode-toggle-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+.mode-icon-dark, .mode-text-dark { display: none; }
+body:has(#darkModeToggle:checked) .mode-icon-light, body:has(#darkModeToggle:checked) .mode-text-light { display: none; }
+body:has(#darkModeToggle:checked) .mode-icon-dark, body:has(#darkModeToggle:checked) .mode-text-dark { display: inline; }
+
+.page-wrap { padding-block: 28px 40px; flex : 1}
+.card { background: #526C82; border: 1px solid var(--border); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+.muted-sub { color: #EAF2F8; }
+
+.fa-sim-note { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 14px; padding: 10px 16px; font-weight: 700; margin-bottom: 16px; }
+.fa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.fa-card[hidden], .fa-sos[hidden], .fa-cancel[hidden] { display: none; }
+.fa-card h3 { margin-bottom: 10px; }
+.fa-status { margin: 14px 0; padding: 12px 16px; border-radius: 14px; font-weight: 800; }
+.fa-idle { background: var(--bg-subtle); border: 1px solid var(--border); }
+.fa-alarm { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); animation: faPulse 1s infinite; }
+@keyframes faPulse { 50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.15); } }
+
+.fa-sos { display: block; width: 100%; background: var(--danger); color: #fff; border: 0; border-radius: 999px; padding: 18px; font-size: 1.3rem; font-weight: 900; cursor: pointer; }
+.fa-sos:hover { filter: brightness(1.1); }
+.fa-cancel { display: block; width: 100%; background: transparent; border: 1px solid var(--border); color: var(--text-main); border-radius: 999px; padding: 10px; font-weight: 700; cursor: pointer; }
+.fa-eta { font-size: 1.1rem; font-weight: 800; }
+.fa-eta strong { font-size: 1.8rem; color: var(--danger); }
+.fa-bar { height: 10px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
+.fa-bar span { display: block; height: 100%; width: 0; background: var(--primary); transition: width 1s linear; }
+.fa-alert-box { background: var(--bg-subtle); border-radius: 14px; padding: 12px 16px; }
+.fa-alert-box ul, .fa-general ul { list-style: none; }
+.fa-general li { margin-bottom: 8px; }
+.fa-log, .fa-steps ol { padding-inline-start: 22px; margin-top: 10px; }
+.fa-steps li { margin-bottom: 8px; }
+
+footer { text-align: center; padding: 20px; font-size: 0.82rem; color: #EAF2F8; border-top: 1px solid var(--border); background: #5F7385; margin-top: 28px; }
+
+@media (max-width: 800px) { .fa-grid { grid-template-columns: 1fr; } }
+
+
+:root {
+  --lift-1: -1px;
+  --lift-2: -2px;
+  --lift-3: -3px;
+  --press: scale(0.97);
+  --hover-ring: rgba(11, 111, 164, 0.38);
+  --glow-btn: 0 10px 22px rgba(11, 60, 100, 0.20);
+  --glow-btn-soft: 0 8px 16px rgba(11, 60, 100, 0.12);
+  --glow-danger: 0 10px 22px rgba(220, 38, 38, 0.30);
+  --glow-danger-soft: 0 8px 16px rgba(220, 38, 38, 0.16);
+  --glow-card: 0 16px 34px rgba(11, 60, 100, 0.13);
+  --glow-card-soft: 0 14px 28px rgba(11, 60, 100, 0.12);
+}
+
+body:has(#darkModeToggle:checked) {
+  --hover-ring: rgba(165, 166, 255, 0.45);
+  --glow-btn: 0 10px 22px rgba(0, 0, 0, 0.60);
+  --glow-btn-soft: 0 8px 16px rgba(0, 0, 0, 0.50);
+  --glow-danger: 0 10px 22px rgba(248, 113, 113, 0.35);
+  --glow-danger-soft: 0 8px 16px rgba(248, 113, 113, 0.20);
+  --glow-card: 0 16px 34px rgba(0, 0, 0, 0.65);
+  --glow-card-soft: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* 1) انتقال ناعم موحد لكل الزراير */
+.nav-btn,
+.mode-toggle-btn,
+.btn-primary-full,
+.btn-edit,
+.tab-pill,
+.btn-ghost,
+.btn-fault,
+.next-step-btn,
+.btn-sms,
+.amt-btn,
+.btn-donate-now,
+.cbtn,
+.fa-sos,
+.fa-cancel {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.18s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* 2) الزراير الفاتحة: رفعة خفيفة وظل ناعم */
+.nav-btn:hover,
+.mode-toggle-btn:hover,
+.btn-edit:hover,
+.btn-ghost:hover,
+.next-step-btn:hover,
+.amt-btn:hover,
+.fa-cancel:hover {
+  transform: translateY(var(--lift-1));
+  box-shadow: var(--glow-btn-soft);
+}
+
+.nav-btn:hover,
+.mode-toggle-btn:hover,
+.btn-edit:hover,
+.btn-ghost:hover {
+  border-color: var(--primary);
+}
+
+.next-step-btn:hover {
+  background: var(--bg-surface);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.amt-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.amt-btn.active:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-fault:hover {
+  transform: translateY(var(--lift-1));
+  box-shadow: var(--glow-danger-soft);
+  background: #fde8e8;
+}
+
+/* 3) الزراير الملونة: رفعة أوضح وظل أقوى */
+.btn-primary-full:hover,
+.btn-sms:hover,
+.cbtn:hover,
+.fa-sos:hover {
+  transform: translateY(var(--lift-2));
+  box-shadow: var(--glow-btn);
+  filter: brightness(1.06);
+}
+
+.btn-donate-now:hover,
+.fa-sos:hover {
+  box-shadow: var(--glow-danger);
+}
+
+.fa-sos:hover {
+  filter: brightness(1.08);
+}
+
+/* 4) التبويبات */
+.tab-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--glow-btn-soft);
+}
+
+.ptab {
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 10px 10px 0 0;
+}
+
+.ptab:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+/* 5) الضغطة: بترجع مكانها وبتصغر شوية */
+.nav-btn:active,
+.mode-toggle-btn:active,
+.btn-edit:active,
+.tab-pill:active,
+.btn-ghost:active,
+.btn-fault:active,
+.next-step-btn:active,
+.amt-btn:active,
+.fa-cancel:active {
+  transform: translateY(0) var(--press);
+  box-shadow: none;
+}
+
+.btn-primary-full:active,
+.btn-sms:active,
+.btn-donate-now:active,
+.cbtn:active,
+.fa-sos:active {
+  transform: translateY(0) var(--press);
+  box-shadow: 0 4px 10px rgba(11, 60, 100, 0.22);
+  filter: brightness(0.97);
+}
+
+/* 6) الكروت الكبيرة: حافة وظل بس من غير حركة */
+.card,
+.device-overview-card,
+.vitals-card,
+.lifestyle-card,
+.hospitals-card,
+.sub-panel,
+.lab-card,
+.lab-info,
+.donate-box,
+.appt-item {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card:hover,
+.device-overview-card:hover,
+.vitals-card:hover,
+.lifestyle-card:hover,
+.hospitals-card:hover,
+.sub-panel:hover,
+.lab-card:hover,
+.lab-info:hover,
+.donate-box:hover,
+.appt-item:hover {
+  border-color: var(--hover-ring);
+  box-shadow: var(--glow-card);
+}
+
+/* 7) الكروت الصغيرة: رفعة 3px */
+.mini-stat-box,
+.hosp-box,
+.vital-box,
+.spec-pill {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.mini-stat-box:hover,
+.hosp-box:hover,
+.vital-box:hover,
+.spec-pill:hover {
+  transform: translateY(var(--lift-3));
+  border-color: var(--hover-ring);
+  box-shadow: var(--glow-card-soft);
+}
+
+/* 8) كارت الدائرة */
+.circuit:hover {
+  box-shadow: var(--glow-card-soft);
+}
+
+/* 9) الشعار */
+.brand {
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.07);
+}
+
+.brand-logo {
+  transition: transform 0.2s ease;
+}
+
+/* 10) خانات الكتابة */
+.field input:hover {
+  border-color: var(--hover-ring);
+}
+
+/* 11) تركيز الكيبورد */
+.cbtn:focus-visible,
+.fa-sos:focus-visible,
+.fa-cancel:focus-visible,
+.btn-donate-now:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 12) احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn,
+  .mode-toggle-btn,
+  .btn-primary-full,
+  .btn-edit,
+  .tab-pill,
+  .btn-ghost,
+  .btn-fault,
+  .next-step-btn,
+  .btn-sms,
+  .amt-btn,
+  .btn-donate-now,
+  .cbtn,
+  .fa-sos,
+  .fa-cancel,
+  .device-choice,
+  .circuit,
+  .card,
+  .device-overview-card,
+  .vitals-card,
+  .lifestyle-card,
+  .hospitals-card,
+  .sub-panel,
+  .lab-card,
+  .lab-info,
+  .donate-box,
+  .appt-item,
+  .mini-stat-box,
+  .hosp-box,
+  .vital-box,
+  .spec-pill,
+  .brand,
+  .brand-logo {
+    transition: none;
+  }
+
+  .nav-btn:hover,
+  .mode-toggle-btn:hover,
+  .btn-primary-full:hover,
+  .btn-edit:hover,
+  .tab-pill:hover,
+  .btn-ghost:hover,
+  .btn-fault:hover,
+  .next-step-btn:hover,
+  .btn-sms:hover,
+  .amt-btn:hover,
+  .btn-donate-now:hover,
+  .cbtn:hover,
+  .fa-sos:hover,
+  .fa-cancel:hover,
+  .device-choice:hover,
+  .circuit:hover,
+  .mini-stat-box:hover,
+  .hosp-box:hover,
+  .vital-box:hover,
+  .spec-pill:hover {
+    transform: none;
+  }
+}
+
+/* الوضع الفاتح (الافتراضي) */
+.topbar,
+.card,
+.hospitals-card {
+  background: rgba(12, 24, 42, 0.82) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+footer {
+  background: rgba(8, 16, 30, 0.90) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* الوضع الداكن */
+body:has(#darkModeToggle:checked) .topbar,
+body:has(#darkModeToggle:checked) .card,
+body:has(#darkModeToggle:checked) .hospitals-card {
+  background: rgba(82, 108, 130, 0.78) !important;
+}
+
+body:has(#darkModeToggle:checked) footer {
+  background: rgba(82, 108, 130, 0.85) !important;
+}
+/* توحيد لون العناوين الكبيرة فوق الكروت والخلفيات الداكنة */
+.patient-bar,
+.patient-bar strong,
+.overview-top h2,
+.info-box h3,
+.lab-title,
+.vitals-header h3,
+.lifestyle-card > h3,
+.card > h3,
+.hospitals-card > h2,
+.fa-card > h3,
+.fa-general li,
+.fa-general li b {
+  color: #FFFFFF !important;
+}
+
+/* لمسة ناعمة واضحة للعناوين الفرعية الفاتحة عند الحاجة */
+.info-box h3,
+.lab-title,
+.vitals-header h3,
+.lifestyle-card > h3,
+.card > h3,
+.hospitals-card > h2,
+.fa-card > h3 {
+  letter-spacing: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+/* تلوين نصوص حالة الإسعاف والخطوات باللون الأبيض الواضح */
+.fa-eta,
+.fa-log,
+.fa-log li,
+.fa-steps ol,
+.fa-steps li,
+.fa-cancel {
+  color: #FFFFFF !important;
+}
+
+.fa-cancel {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}

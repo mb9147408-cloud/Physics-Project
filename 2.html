@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - لوحة الجهاز والمؤشرات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="2.CSS" />
+  <script>
+    if (localStorage.getItem("sc_logged") !== "1") {
+      window.location.replace("1.html");
+    }
+  </script>
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+  <input type="checkbox" id="faultToggle" class="state-input" />
+  <input type="checkbox" id="spinToggle" class="state-input" />
+
+  <input type="radio" name="implantDevice" id="devPacemaker" class="state-input" checked />
+  <input type="radio" name="implantDevice" id="devInsulin" class="state-input" />
+  <input type="radio" name="implantDevice" id="devKidney" class="state-input" />
+
+  <input type="radio" name="partTab" id="ptCap" class="state-input" checked />
+  <input type="radio" name="partTab" id="ptBattery" class="state-input" />
+  <input type="radio" name="partTab" id="ptLogic" class="state-input" />
+  <input type="radio" name="partTab" id="ptSense" class="state-input" />
+  <input type="radio" name="partTab" id="ptTelemetry" class="state-input" />
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="2.html" class="nav-btn active">لوحة الجهاز والمؤشرات</a>
+        <a href="3.html" class="nav-btn">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn nav-fa-lbl">🚑 الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="patient-bar">
+      <div class="patient-meta">
+        <span class="pill-tag">المريض: <span id="barName"></span></span>
+        <span class="pill-tag">رقم التشفير: <span id="barEnc"></span></span>
+        <span class="pill-tag">الموبايل: <span id="barPhone"></span></span>
+      </div>
+      <a href="1.html" class="btn-edit">تعديل البيانات</a>
+    </div>
+
+    <div class="device-overview-card">
+      <div class="overview-top">
+        <h2 class="title-pacemaker">🫀 منظم ضربات القلب الذكي (Smart Pacemaker)</h2>
+        <h2 class="title-insulin">💧 مضخة الأنسولين الذكية (Smart Insulin Pump)</h2>
+        <h2 class="title-kidney">🫘 الكلية المزروعة / الصناعية (Artificial Kidney)</h2>
+
+        <label for="spinToggle" class="btn-ghost">
+          <span class="spin-stop">إيقاف الدوران التلقائي</span>
+          <span class="spin-play">تشغيل الدوران التلقائي</span>
+        </label>
+      </div>
+
+      <div class="overview-grid">
+        <div class="viewer" id="viewer">
+          <div class="caption" id="caption"></div>
+          <div class="scene">
+            <div class="device" id="device">
+              <div class="part lead" data-name="الأسلاك" data-tab="sense">
+                <svg viewBox="0 0 220 150" aria-hidden="true">
+                  <path d="M85 150 V104 C85 58 40 70 30 14" fill="none" stroke="var(--wire)" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M135 150 V104 C135 66 190 56 196 10" fill="none" stroke="var(--wire)" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="30" cy="12" r="6" fill="#ff5d8f"/>
+                  <circle cx="196" cy="8" r="6" fill="#19c3d8"/>
+                </svg>
+              </div>
+              <div class="part head" data-name="الوصلة (Header)" data-tab="telemetry" data-depth="24"></div>
+              <div class="part case back" data-name="العلبة" data-tab="battery"></div>
+              <div class="part batt" data-name="البطارية" data-tab="battery" data-depth="26">Li-I 3.2 V<small>HERMETIC CELL</small></div>
+              <div class="part pcb" data-name="الدائرة" data-tab="logic">
+                <div class="chip s1">AFE</div><div class="chip mcu">MCU</div><div class="cap"></div><div class="chip s2">PWR</div>
+              </div>
+              <div class="part coil" data-name="هوائي الاتصال" data-tab="telemetry"></div>
+              <div class="part case wall" data-name="جدار التيتانيوم" data-tab="battery" data-depth="32"></div>
+              <div class="part case front"></div>
+            </div>
+          </div>
+          <div class="vhint">اضغط على أي جزء لشرحه • اسحب للدوران • العجلة للتقريب</div>
+        </div>
+
+        <div class="info-box">
+          <h3>آلية عمل الجهاز والمواصفات</h3>
+          <p class="desc-pacemaker">
+            جهاز نبضي دقيق يراقب إشارات القلب ويرسل نبضات تحفيز كهربائية منظمة عند بطء النبض،
+            مع تشفير قناة الاتصال وحماية الإعدادات من التداخل الخارجي.
+          </p>
+          <p class="desc-insulin">
+            تضخ جرعات دقيقة ومستمرة من الأنسولين إلى تجويف البطن (البريتون) وفق قراءات السكر وجدول الجرعات مع مراقبة ضغط القناة وحماية البيانات.
+          </p>
+          <p class="desc-kidney">
+            وحدة ترشيح وتوازن حيوي تساعد في تنقية الفضلات وتنظيم السوائل والأملاح مع مراقبة تدفق السوائل واستقرار الاستشعار.
+          </p>
+
+          <div class="specs-row">
+            <div class="spec-pill">
+              <small>العمر الافتراضي للبطارية</small>
+              <b class="spec-bat-pm">10 - 12 سنة</b>
+              <b class="spec-bat-in">7 - 10 سنوات</b>
+              <b class="spec-bat-kd">بضغط الدم (تجريبي)</b>
+            </div>
+            <div class="spec-pill">
+              <small>الوزن التقريبي</small>
+              <b class="spec-wt-pm">28 جرام</b>
+              <b class="spec-wt-in">قطر 8 سم × 2 سم</b>
+              <b class="spec-wt-kd">حجم فنجان (تجريبي)</b>
+            </div>
+            <div class="spec-pill">
+              <small>النطاق الطبيعي للنبض / التشغيل</small>
+              <b class="spec-rng-pm">60 - 100 نبضة/د</b>
+              <b class="spec-rng-in">0.8 - 2.2 وحدة/س</b>
+              <b class="spec-rng-kd">90 - 120 مل/د</b>
+            </div>
+            <div class="spec-pill">
+              <small>حالة الاتصال</small>
+              <b class="spec-conn-safe">99.8% مستقر ومشفر</b>
+              <b class="spec-conn-fault">تنبيه اضطراب إشارة</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="device-lab">
+        <div class="lab-controls">
+          <button type="button" class="cbtn c1" id="tourBtn">▶ ادخل داخل الجهاز (جولة تقنية)</button>
+          <button type="button" class="cbtn c2" id="labelBtn">🏷 الأجزاء</button>
+          <button type="button" class="cbtn c3" id="resetBtn">↺ إعادة</button>
+          <button type="button" class="cbtn c4" id="caseBtn">👁 إخفاء الغلاف</button>
+        </div>
+
+        <div class="lab-sliders">
+          <div class="lab-card">
+            <label for="sExp">فتح الجهاز / تفكيك</label>
+            <input type="range" id="sExp" min="0" max="100" value="0" />
+          </div>
+          <div class="lab-card">
+            <label for="sZoom">التقريب (الدخل للداخل)</label>
+            <input type="range" id="sZoom" min="60" max="180" value="100" />
+          </div>
+        </div>
+
+        <div class="parts-tabs">
+          <label for="ptCap" class="ptab">المكثف (دائرة الشحن)</label>
+          <label for="ptBattery" class="ptab">البطارية</label>
+          <label for="ptLogic" class="ptab">القوة الإلكترونية</label>
+          <label for="ptSense" class="ptab">الحساسات والأسلاك</label>
+          <label for="ptTelemetry" class="ptab">الاتصال والتتبع</label>
+        </div>
+
+        <div class="lab-info">
+          <div class="part-pane pane-cap">
+            <h3>المكثف (دائرة الشحن)</h3>
+            <p>يخزن الطاقة من البطارية بشكل مؤقت، ويفرغها دفعة واحدة وبقوة مناسبة لتوليد نبضة كهربائية للقلب.</p>
+          </div>
+          <div class="part-pane pane-battery">
+            <h3>البطارية (Li-I 3.2V)</h3>
+            <p>خلية ليثيوم محكمة الغلق داخل غلاف من التيتانيوم. تعمل من 7 إلى 10 سنين تقريبا، ويتم تغيير الجهاز كله عند اقتراب نهاية عمرها.</p>
+          </div>
+          <div class="part-pane pane-logic">
+            <h3>القوة الإلكترونية والمعالج</h3>
+            <p>المعالج (MCU) يقرأ إشارة القلب من الحساسات، ويقارنها بالمعدل المبرمج، ويقرر هل يرسل نبضة أم لا. استهلاكه للطاقة صغير جدا.</p>
+          </div>
+          <div class="part-pane pane-sense">
+            <h3>الحساسات والأسلاك</h3>
+            <p>الأسلاك (Leads) تمتد من الجهاز إلى القلب. تلتقط الإشارة الكهربائية الطبيعية وتوصل النبضة العلاجية لعضلة القلب.</p>
+          </div>
+          <div class="part-pane pane-telemetry">
+            <h3>الاتصال والتتبع (Telemetry)</h3>
+            <p>ملف صغير يتصل لاسلكيا بجهاز الطبيب لقراءة سجل الجهاز وتعديل إعداداته في العيادة، دون جراحة.</p>
+          </div>
+        </div>
+
+        <h3 class="lab-title">⚡ الدوائر الكهربية والمنطقية داخل الجهاز</h3>
+        <p class="muted-note">مرّر الماوس على أي دائرة لتشغيل حركتها وقراءة شرحها.</p>
+
+        <div class="circuits">
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><path d="M5 35H40M40 25V45M48 25V45M48 35H70L78 20L86 50L94 35H175"/><text x="6" y="66">المذبذب</text></svg>
+            <h4>المذبذب (Oscillator)</h4>
+            <p>يولد نبضة ساعة منتظمة تضبط توقيت كل العمليات.</p>
+            <p class="benefit">الفائدة: منع تأخير أو تسارع النبض بتوقيت ثابت ودقيق.</p>
+          </div>
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><path d="M20 15V55L80 35Z"/><path d="M5 25H20M5 45H20M80 35H175"/><text x="6" y="66">مضخم الاستشعار</text></svg>
+            <h4>مضخم الاستشعار</h4>
+            <p>يضخم إشارة القلب الضعيفة (ملي فولت) لتصبح قابلة للقراءة.</p>
+            <p class="benefit">الفائدة: يكتشف نبض القلب الطبيعي حتى لو كان ضعيفا.</p>
+          </div>
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><path d="M60 15H90Q125 15 125 35Q125 55 90 55H60Z"/><path d="M5 25H60M5 45H60M125 35H175"/><text x="6" y="66">البوابات المنطقية</text></svg>
+            <h4>البوابات المنطقية والتحكم</h4>
+            <p>تقارن النبض الطبيعي بالمطلوب: إذا لم يكتشف نبض في الوقت المحدد يصدر قرار التحفيز.</p>
+            <p class="benefit">الفائدة: يتخذ القرار بسرعة ودقة ويوفر البطارية.</p>
+          </div>
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><path d="M5 35H60M60 20V50M70 20V50M70 35H105L112 25L120 45L128 35H175"/><text x="6" y="66">دائرة الخرج</text></svg>
+            <h4>دائرة الخرج (مولد النبضة)</h4>
+            <p>تفرغ المكثف في نبضة كهربائية قصيرة وآمنة نحو سلك القلب.</p>
+            <p class="benefit">الفائدة: نبضة بقوة ومدة مناسبة لتحفيز العضلة.</p>
+          </div>
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><rect x="60" y="20" width="60" height="30"/><path d="M5 35H60M120 35H175M30 20V50M40 20V50"/><text x="6" y="66">إدارة الطاقة</text></svg>
+            <h4>إدارة الطاقة (Regulator)</h4>
+            <p>تثبت جهد البطارية وتوزعه على باقي الدوائر.</p>
+            <p class="benefit">الفائدة: يمنع تقلب الجهد ويحمي المكونات الحساسة.</p>
+          </div>
+          <div class="circuit">
+            <svg viewBox="0 0 180 70"><path d="M5 35H50L60 15L72 55L84 15L96 55L108 35H175"/><rect x="120" y="22" width="35" height="26"/><text x="6" y="66">دائرة الاتصال</text></svg>
+            <h4>دائرة الاتصال (Telemetry)</h4>
+            <p>ترسل بيانات الجهاز إلى جهاز الطبيب لاسلكيا.</p>
+            <p class="benefit">الفائدة: متابعة الجهاز عن بعد دون جراحة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vitals-card">
+      <div class="vitals-header">
+        <h3>مؤشرات الجهاز والحالة الحيوية</h3>
+        <label for="faultToggle" class="btn-fault">
+          <span class="fault-trigger">⚠️ محاكاة خلل في المؤشرات الحيوية</span>
+          <span class="fault-reset">✅ إعادة القراءات إلى الوضع الطبيعي</span>
+        </label>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-box">
+          <small>المؤشر الحيوي الأساسي</small>
+          <div class="vital-val val-primary-safe">74 BPM</div>
+          <div class="vital-val val-primary-fault">138 BPM</div>
+          <div class="vital-status st-safe">منتظم ومثالي</div>
+          <div class="vital-status st-fault alert-text">اضطراب في النبض - تنبيه</div>
+        </div>
+
+        <div class="vital-box">
+          <small>شحن البطارية</small>
+          <div class="vital-val">94%</div>
+          <div class="vital-status st-safe">تكفي لأكثر من 9 سنوات</div>
+          <div class="vital-status st-fault alert-text">تحقق من استهلاك الطاقة</div>
+        </div>
+
+        <div class="vital-box">
+          <small>استقرار الإشارة الكهربائية</small>
+          <div class="vital-val val-sig-safe">99.8%</div>
+          <div class="vital-val val-sig-fault">61.4%</div>
+          <div class="vital-status st-safe">نشط ومشفر</div>
+          <div class="vital-status st-fault alert-text">تداخل / خلل في الإشارة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lifestyle-card">
+      <h3>النظام الغذائي والتمارين الموصى بها</h3>
+      <div class="lifestyle-grid">
+        <div class="sub-panel">
+          <h4>🥗 الأطعمة المسموحة والصحية</h4>
+          <ul>
+            <li>خضروات ورقية داكنة غنية بالبوتاسيوم والمغنيسيوم باعتدال.</li>
+            <li>أسماك دهنية (سلمون، سردين) لدعم صحة القلب والأوعية.</li>
+            <li>حبوب كاملة، شوفان، ومكسرات غير مملحة بكميات معتدلة.</li>
+            <li>ترطيب منتظم بالماء وفق إرشادات الطبيب المعالج.</li>
+          </ul>
+        </div>
+
+        <div class="sub-panel">
+          <h4>🏃 النشاط البدني والتمارين</h4>
+          <div class="exercise-box">
+            <b>المشي المعتدل يومياً</b>
+            <small>25 - 30 دقيقة بوتيرة مريحة لتعزيز الدورة الدموية.</small>
+          </div>
+          <div class="exercise-box">
+            <b>تمارين التنفس العميق والاسترخاء</b>
+            <small>10 دقائق يومياً لتقليل التوتر ودعم انتظام النبض.</small>
+          </div>
+          <div class="warn-strip">
+            تجنب الصدمات المباشرة على موضع الجهاز أو رفع أوزان ثقيلة فجائية دون استشارة الطبيب.
+          </div>
+        </div>
+      </div>
+
+      <a href="3.html" class="next-step-btn">
+        الانتقال إلى مواعيد الكشوفات والتنبيهات ←
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+
+  <script>
+  (function () {
+    var dm = document.getElementById("darkModeToggle");
+    if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+    dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+
+    // عرض بيانات المريض
+    document.getElementById("barName").textContent = localStorage.getItem("sc_name") || "";
+    document.getElementById("barEnc").textContent = localStorage.getItem("sc_enc") || "";
+    document.getElementById("barPhone").textContent = localStorage.getItem("sc_phone") || "";
+    var savedDev = localStorage.getItem("sc_dev");
+    if (savedDev && document.getElementById(savedDev)) document.getElementById(savedDev).checked = true;
+
+    // حالة الخلل
+    var fault = document.getElementById("faultToggle");
+    if (localStorage.getItem("sc_fault") === "1") fault.checked = true;
+    fault.addEventListener("change", function () {
+      localStorage.setItem("sc_fault", fault.checked ? "1" : "0");
+      if (fault.checked) {
+        localStorage.setItem("sc_auto_sos", "1");
+        setTimeout(function () { if (fault.checked) window.location.href = "5.html"; }, 3500);
+      }
+    });
+
+    // المجسم ثلاثي الأبعاد
+    var $  = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var viewer = $("#viewer");
+    if (!viewer) return;
+
+    var dev = $("#device"), spinChk = $("#spinToggle"), caption = $("#caption"), tourBtn = $("#tourBtn"), sExp = $("#sExp"), sZoom = $("#sZoom");
+
+    $$(".part[data-depth]", dev).forEach(function (p) {
+      var d = +p.dataset.depth, step = 4;
+      for (var z = step; z <= d; z += step) {
+        var sl = document.createElement("div");
+        sl.className = "sl";
+        sl.style.transform = "translateZ(" + (-z) + "px)";
+        p.appendChild(sl);
+      }
+    });
+
+    var rx = -15, ry = 25, zoom = 1, exp = 0, drag = null;
+    function autoOn() { return !(spinChk && spinChk.checked); }
+    function paint() {
+      dev.style.setProperty("--rx", rx + "deg");
+      dev.style.setProperty("--ry", ry + "deg");
+      dev.style.setProperty("--zoom", zoom);
+      dev.style.setProperty("--e", exp);
+    }
+    paint();
+
+    viewer.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, rx: rx, ry: ry }; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      ry = drag.ry + (e.clientX - drag.x) * 0.5;
+      rx = Math.max(-80, Math.min(80, drag.rx - (e.clientY - drag.y) * 0.5));
+      paint();
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) {
+        var hit = document.elementsFromPoint(e.clientX, e.clientY)
+          .map(function (n) { return n.closest ? n.closest(".part[data-tab]") : null; })
+          .filter(Boolean)[0];
+        if (hit && viewer.contains(hit)) {
+          $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+          hit.classList.add("sel");
+          showTab(hit.dataset.tab);
+        }
+      }
+      osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+      drag = null;
+    });
+
+    viewer.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001));
+      if (sZoom) sZoom.value = zoom * 100;
+      paint();
+    }, { passive: false });
+
+    if (sExp) sExp.addEventListener("input", function (e) { exp = e.target.value / 100; paint(); });
+    if (sZoom) sZoom.addEventListener("input", function (e) { zoom = e.target.value / 100; paint(); });
+
+    var AMP = 26, osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+    setInterval(function () {
+      if (!autoOn() || drag) return;
+      osc += 0.035;
+      ry = AMP * Math.sin(osc);
+      paint();
+    }, 40);
+
+    $("#labelBtn").addEventListener("click", function () { viewer.classList.toggle("labels"); });
+    $("#caseBtn").addEventListener("click", function () { viewer.classList.toggle("hide-case"); });
+
+    var TOUR = [
+      { sel: ".batt", t: "البطارية: خلية ليثيوم محكمة الغلق بتشغّل الجهاز سنين طويلة", tab: "battery" },
+      { sel: ".pcb",  t: "الدائرة الإلكترونية: فيها المعالج MCU اللي بيحلل نبض القلب", tab: "logic" },
+      { sel: ".coil", t: "ملف الاتصال: بيبعت بيانات الجهاز للطبيب لاسلكيا", tab: "telemetry" },
+      { sel: ".head", t: "الوصلة (Header): مكان توصيل الأسلاك وفيها هوائي الاتصال", tab: "telemetry" },
+      { sel: ".lead", t: "الأسلاك (Leads): بتلتقط إشارة القلب وبتوصّل النبضة", tab: "sense" }
+    ];
+    var tourI = 0, TOUR_LABEL = "▶ ادخل داخل الجهاز (جولة تقنية)";
+    function tourStop() {
+      tourI = 0;
+      if (caption) caption.style.display = "none";
+      tourBtn.textContent = TOUR_LABEL;
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim"); });
+    }
+    function tourStep() {
+      var s = TOUR[tourI % TOUR.length]; tourI++;
+      $$(".part", dev).forEach(function (p) { p.classList.add("dim"); });
+      var el = $(s.sel, dev);
+      if (el) el.classList.remove("dim");
+      $$(".case", dev).forEach(function (c) { c.classList.add("dim"); });
+      if (caption) { caption.textContent = s.t + "  (" + tourI + "/" + TOUR.length + ")"; caption.style.display = "block"; }
+      showTab(s.tab);
+      tourBtn.textContent = tourI < TOUR.length ? "◀ الجزء التالي (" + tourI + "/" + TOUR.length + ")" : "⏹ إنهاء الجولة";
+    }
+    tourBtn.addEventListener("click", function () {
+      if (tourI >= TOUR.length) return tourStop();
+      if (tourI === 0) { exp = 1; if (sExp) sExp.value = 100; paint(); }
+      tourStep();
+    });
+
+    $("#resetBtn").addEventListener("click", function () {
+      tourStop();
+      rx = -15; ry = 25; zoom = 1; exp = 0;
+      if (sExp) sExp.value = 0;
+      if (sZoom) sZoom.value = 100;
+      viewer.classList.remove("labels", "hide-case");
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim", "sel"); });
+      paint();
+    });
+
+    var TAB_RADIO = { cap: "ptCap", battery: "ptBattery", logic: "ptLogic", sense: "ptSense", telemetry: "ptTelemetry" };
+    function showTab(t) {
+      var r = document.getElementById(TAB_RADIO[t]);
+      if (r) r.checked = true;
+    }
+    $$(".part[data-tab]", dev).forEach(function (p) {
+      p.addEventListener("click", function () {
+        $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+        p.classList.add("sel");
+        showTab(p.dataset.tab);
+      });
+    });
+  })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

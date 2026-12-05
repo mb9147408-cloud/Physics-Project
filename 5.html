@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - الإسعافات الأولية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="5.css" />
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="2.html" class="nav-btn">لوحة الجهاز والمؤشرات</a>
+        <a href="3.html" class="nav-btn">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn active nav-fa-lbl"> الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <div class="fa-sim-note">⚠️ محاكاة تعليمية: مفيش اتصال حقيقي بالإسعاف. في الطوارئ الحقيقية اتصل بـ 123.</div>
+    <div class="fa-grid">
+      <div class="card fa-card">
+        <h3>🚑 بلاغ الإسعاف الفوري</h3>
+        <p class="muted-sub">لو حصل خلل في المؤشرات الحيوية البلاغ بيتبعت لوحده، أو تقدر تدوس زرار الاستغاثة.</p>
+        <div class="fa-status fa-idle" id="faStatus"> الحالة مستقرة، مفيش بلاغ</div>
+        <button type="button" class="fa-sos" id="faSos"> استغاثة (SOS)</button>
+        <button type="button" class="fa-cancel" id="faCancel" hidden>إلغاء البلاغ وإعادة الوضع</button>
+      </div>
+
+      <div class="card fa-card fa-onway" id="faOnway" hidden>
+        <h3>🚑 الإسعاف في الطريق</h3>
+        <div class="fa-eta">الوصول المتوقع بعد <strong id="faEta">8:00</strong> دقيقة</div>
+        <div class="fa-bar"><span id="faBar"></span></div>
+        <div class="fa-alert-box">
+          <b>البلاغ اللي وصل للإسعاف (محاكاة):</b>
+          <ul>
+            <li>اسم المريض: <span id="faName">غير مسجل</span></li>
+            <li>الحالة: <span id="faCase"></span></li>
+            <li>الجهاز: <span id="faDev"></span></li>
+            <li>الموقع: المنيا، شارع كورنيش النيل (موقع تجريبي)</li>
+            <li>رقم التواصل: <span id="faPhone"></span></li>
+            <li>وقت البلاغ: <span id="faTime"></span></li>
+          </ul>
+        </div>
+        <ol class="fa-log" id="faLog"></ol>
+      </div>
+
+      <div class="card fa-card fa-steps" id="faSteps" hidden>
+        <h3>🩹 اعمل إيه لحد ما الإسعاف يوصل</h3>
+        <ol>
+          <li>اقعد أو اتسطح في مكان مريح وماتتحركش كتير.</li>
+          <li>خد نفس عميق وبطيء، وحاول تهدى.</li>
+          <li>فك أي ملابس ضيقة حوالين الرقبة والصدر.</li>
+          <li>لو معاك أدويتك الأساسية خليها جنبك، وماتاخدش أدوية جديدة من نفسك.</li>
+          <li>لو حسيت بدوخة أو إغماء، ارفع رجليك وخلي حد جنبك يفضل معاك.</li>
+          <li>لو حد معاك والمريض فقد الوعي ومش بيتنفس، يبدأ إنعاش قلبي (ضغطات على منتصف الصدر) لحد وصول الإسعاف.</li>
+          <li>سيب باب البيت مفتوح وخلي رقم الجهاز وبياناته قريبين من الإسعاف.</li>
+        </ol>
+      </div>
+
+<div class="card fa-card fa-general" id="faGeneral">
+  <h3>📋 إرشادات إسعاف أولي عامة</h3>
+  <ul>
+    <li><b>حالة المريض (دوخة أو إغماء أو إرهاق مفاجئ):</b> اجلس أو استلقِ في مكان آمن ومريح، وتجنب الحركة المفاجئة، وارفع الساقين قليلاً عند الدوخة مع متابعة التنفس.</li>
+    <li><b>حالة المريض (ألم أو خفقان أو تغير حاد في المؤشرات):</b> أوقف أي مجهود فوراً، وخذ نفساً بطيئاً وهادئاً، واطلب المساعدة الطبية العاجلة دون تأخير.</li>
+    <li><b>حالة المريض حسب المتابعة (مثل هبوط السكر أو اضطراب الأعراض):</b> تصرف وفق إرشادات الطبيب أو تناول مصدراً سريعاً للسكر عند هبوطه وأعد القياس بعد 15 دقيقة، مع تجنب أي أدوية غير مصرح بها.</li>
+    <li><b>حالة الجهاز (تنبيه أو اضطراب في التشغيل أو القراءات):</b> راقب مؤشرات الجهاز والتنبيهات الظاهرة، وتجنب أي ضغط أو صدمة مباشرة على موضع الجهاز لحين مراجعة الفريق الطبي.</li>
+  </ul>
+</div>
+
+    </div>
+  </main>
+
+<footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+  
+  <script>
+  (function () {
+    var dm = document.getElementById("darkModeToggle");
+    if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+    dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+
+    var $ = function (id) { return document.getElementById(id); };
+    var active = false, timer = null, left = 0, total = 480, logT = [];
+
+    function clearAll() { clearInterval(timer); logT.forEach(clearTimeout); logT = []; }
+    function fmt(s) { var m = Math.floor(s / 60), x = s % 60; return m + ":" + (x < 10 ? "0" : "") + x; }
+    function devName() {
+      var d = localStorage.getItem("sc_dev");
+      if (d === "devInsulin") return "مضخة الأنسولين الذكية";
+      if (d === "devKidney") return "جهاز الكلى الذكي";
+      return "منظم ضربات القلب الذكي";
+    }
+    function addLog(t) { var li = document.createElement("li"); li.textContent = t; $("faLog").appendChild(li); }
+
+    function trigger(reason) {
+      if (active) return; active = true;
+      var nm = localStorage.getItem("sc_name") || "";
+      $("faName").textContent = nm || "غير مسجل";
+      $("faCase").textContent = reason;
+      $("faDev").textContent = devName();
+      $("faPhone").textContent = localStorage.getItem("sc_phone") || "غير مسجل";
+      $("faTime").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      $("faStatus").className = "fa-status fa-alarm";
+      $("faStatus").textContent = "🚨 تم إرسال بلاغ للإسعاف (محاكاة)";
+      $("faSos").hidden = true; $("faCancel").hidden = false;
+      $("faOnway").hidden = false; $("faSteps").hidden = false; $("faGeneral").hidden = true;
+      $("faLog").innerHTML = "";
+      addLog("تم رصد الحالة وإرسال البلاغ مع بيانات المريض وموقعه");
+      logT.push(setTimeout(function () { addLog("مركز الإسعاف استلم البلاغ"); }, 1500));
+      logT.push(setTimeout(function () { addLog("تم تحديد أقرب سيارة إسعاف وخرجت للمريض"); }, 3500));
+      left = total; $("faEta").textContent = fmt(left); $("faBar").style.width = "0%";
+      timer = setInterval(function () {
+        left -= 8; if (left < 0) left = 0;
+        $("faEta").textContent = fmt(left);
+        $("faBar").style.width = ((total - left) / total * 100) + "%";
+        if (left === 0) { clearInterval(timer); addLog("🚑 الإسعاف وصلت عند المريض"); $("faStatus").textContent = "🚑 الإسعاف وصلت (محاكاة)"; }
+      }, 1000);
+    }
+
+    function cancel() {
+      clearAll(); active = false;
+      localStorage.setItem("sc_fault", "0");
+      $("faStatus").className = "fa-status fa-idle";
+      $("faStatus").textContent = "✅ الحالة مستقرة، مفيش بلاغ";
+      $("faSos").hidden = false; $("faCancel").hidden = true;
+      $("faOnway").hidden = true; $("faSteps").hidden = true; $("faGeneral").hidden = false;
+    }
+
+    $("faSos").addEventListener("click", function () { trigger("المريض طلب الاستغاثة بنفسه (زرار SOS)"); });
+    $("faCancel").addEventListener("click", cancel);
+
+    if (localStorage.getItem("sc_auto_sos") === "1") {
+      localStorage.removeItem("sc_auto_sos");
+      trigger("خلل في المؤشرات الحيوية: نبض 138 BPM واضطراب في الإشارة");
+    }
+  })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

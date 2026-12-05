@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - الكلية المزروعة / الصناعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="2.CSS" />
+  <script>
+    if (localStorage.getItem("sc_logged") !== "1") {
+      window.location.replace("1.html");
+    }
+  </script>
+  <style>
+    /* إعادة تشكيل المجسم بالكامل ليصبح وحدة ترشيح كلوية (كبسولة أغشية + مسارات دخول وخروج + حساس ضغط) */
+    .viewer.kidney-unit .device {
+      width: 240px;
+      height: 310px;
+      margin-top: 60px;
+    }
+    .viewer.kidney-unit .part:hover,
+    .viewer.kidney-unit .part.sel {
+      box-shadow: 0 0 16px 2px #2dd4bf;
+    }
+    .viewer.kidney-unit .part.flow-lines:hover svg,
+    .viewer.kidney-unit .part.flow-lines.sel svg {
+      filter: drop-shadow(0 0 6px #2dd4bf);
+    }
+
+    /* جسم كبسولة الترشيح الخارجي */
+    .viewer.kidney-unit .cartridge {
+      left: 34px; top: 96px; width: 172px; height: 196px;
+      border-radius: 64px;
+    }
+    .viewer.kidney-unit .cartridge.back {
+      background: linear-gradient(150deg, #134e4a, #0f172a);
+      border: 2px solid #115e59;
+      transform: translateZ(calc(var(--e, 0) * -110px - 18px));
+    }
+    .viewer.kidney-unit .cartridge.front {
+      background: linear-gradient(150deg, rgba(204, 251, 241, 0.2), rgba(45, 212, 191, 0.08));
+      border: 2px solid rgba(94, 234, 212, 0.55);
+      transform: translateZ(calc(var(--e, 0) * 145px + 18px));
+      pointer-events: none;
+    }
+    .viewer.kidney-unit .cartridge.wall {
+      transform: translateZ(18px);
+      pointer-events: none;
+    }
+    .viewer.kidney-unit .cartridge.wall .sl {
+      border: 3px solid #2dd4bf;
+      background: transparent;
+    }
+    .viewer.kidney-unit.hide-case .cartridge {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* حزمة الأغشية النصف نفاذة */
+    .viewer.kidney-unit .membrane-core {
+      left: 56px; top: 122px; width: 72px; height: 144px;
+      border-radius: 26px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(94, 234, 212, 0.78) 0px,
+        rgba(94, 234, 212, 0.78) 5px,
+        rgba(15, 118, 110, 0.85) 5px,
+        rgba(15, 118, 110, 0.85) 10px
+      );
+      border: 2px solid #99f6e4;
+      color: #042f2e;
+      font-weight: 900;
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: translateZ(calc(var(--e, 0) * 35px + 4px));
+    }
+    .viewer.kidney-unit .membrane-core span {
+      background: rgba(240, 253, 250, 0.9);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* مضخة الجريان وحساس الضغط */
+    .viewer.kidney-unit .flow-pump {
+      left: 138px; top: 126px; width: 54px; height: 78px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1e3a5f, #0f2942);
+      border: 2px solid #5eead4;
+      color: #ccfbf1;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transform: translateZ(calc(var(--e, 0) * -35px + 4px));
+    }
+    .viewer.kidney-unit .flow-pump .impeller {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 3px solid #2dd4bf;
+      border-top-color: #f87171;
+    }
+
+    /* وحدة قياس الترشيح والاتصال */
+    .viewer.kidney-unit .sensor-unit {
+      left: 138px; top: 214px; width: 54px; height: 50px;
+      border-radius: 12px;
+      background: #042f2e;
+      border: 2px solid #2dd4bf;
+      color: #5eead4;
+      font-family: monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(calc(var(--e, 0) * 85px + 10px));
+    }
+
+    /* مسارا الدخول (تغذية) والخروج (ترشيح) */
+    .viewer.kidney-unit .flow-lines {
+      left: 10px; top: -58px; width: 220px; height: 165px;
+      transform: translateZ(calc(var(--e, 0) * 25px + 6px));
+      overflow: visible;
+    }
+    .viewer.kidney-unit .flow-lines svg {
+      width: 220px; height: 165px;
+      overflow: visible;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+  <input type="checkbox" id="faultToggle" class="state-input" />
+  <input type="checkbox" id="spinToggle" class="state-input" />
+
+  <input type="radio" name="partTab" id="ptMembrane" class="state-input" checked />
+  <input type="radio" name="partTab" id="ptPump" class="state-input" />
+  <input type="radio" name="partTab" id="ptLines" class="state-input" />
+  <input type="radio" name="partTab" id="ptSensor" class="state-input" />
+  <input type="radio" name="partTab" id="ptTelemetry" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="22.html" class="nav-btn active">لوحة الكلية والمؤشرات</a>
+        <a href="3.html" class="nav-btn">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn nav-fa-lbl">🚑 الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="patient-bar">
+      <div class="patient-meta">
+        <span class="pill-tag">المريض: <span id="barName"></span></span>
+        <span class="pill-tag">رقم التشفير: <span id="barEnc"></span></span>
+        <span class="pill-tag">الموبايل: <span id="barPhone"></span></span>
+      </div>
+      <a href="1.html" class="btn-edit">تعديل البيانات</a>
+    </div>
+
+    <div class="device-overview-card">
+      <div class="overview-top">
+        <h2>🫘 الكلية المزروعة / الصناعية (Artificial Kidney)</h2>
+
+        <label for="spinToggle" class="btn-ghost">
+          <span class="spin-stop">إيقاف الدوران التلقائي</span>
+          <span class="spin-play">تشغيل الدوران التلقائي</span>
+        </label>
+      </div>
+
+      <div class="overview-grid">
+        <div class="viewer kidney-unit" id="viewer">
+          <div class="caption" id="caption"></div>
+          <div class="scene">
+            <div class="device" id="device">
+              <div class="part flow-lines" data-name="مسار الدخول والترشيح" data-tab="lines">
+                <svg viewBox="0 0 220 165" aria-hidden="true">
+                  <path d="M84 154 C84 108 46 92 46 42 C46 22 62 14 78 16" fill="none" stroke="#f87171" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M104 154 C104 114 148 96 154 44 C156 24 142 14 128 16" fill="none" stroke="#2dd4bf" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="78" cy="16" r="5.5" fill="#f87171"/>
+                  <circle cx="128" cy="16" r="5.5" fill="#2dd4bf"/>
+                </svg>
+              </div>
+              <div class="part cartridge back" data-name="الغلاف الخلفي" data-tab="membrane"></div>
+              <div class="part membrane-core" data-name="حزمة الأغشية المرشحة" data-tab="membrane" data-depth="22">
+                <span>MEMBRANE</span>
+              </div>
+              <div class="part flow-pump" data-name="مضخة الجريان" data-tab="pump" data-depth="20">
+                <div class="impeller"></div>
+                <span>FLOW</span>
+              </div>
+              <div class="part sensor-unit" data-name="حساس الضغط والتدفق" data-tab="sensor">
+                <span>RATE</span>
+                <b>104 mL/m</b>
+              </div>
+              <div class="part cartridge wall" data-name="جدار الكبسولة" data-tab="membrane" data-depth="28"></div>
+              <div class="part cartridge front"></div>
+            </div>
+          </div>
+          <div class="vhint">اضغط على جزء في وحدة الترشيح لشرحه • اسحب للدوران • العجلة للتقريب</div>
+        </div>
+
+        <div class="info-box">
+          <h3>آلية عمل الكلية المزروعة / الصناعية والمواصفات</h3>
+          <p>
+            تعتمد على أغشية ترشيح دقيقة وحجرات متوازنة لتنقية الفضلات وتنظيم السوائل والأملاح
+            مع مراقبة مستمرة لمعدل الجريان والضغط وإرسال التنبيهات عبر قناة مشفرة. ملحوظة: الكلية الصناعية المزروعة ما زالت تجريبية ولم تدخل التجارب السريرية بعد؛ فالنموذج المستهدف يعمل بضغط الدم دون مضخة أو بطارية، ويستهدف معدل ترشيح 20-30 مل/دقيقة في نسخته الأولى.
+          </p>
+
+          <div class="specs-row">
+            <div class="spec-pill">
+              <small>مصدر التشغيل</small>
+              <b>تعمل بضغط الدم دون بطارية (النموذج التجريبي)</b>
+            </div>
+            <div class="spec-pill">
+              <small>الحجم التقريبي</small>
+              <b>بحجم فنجان قهوة (نموذج تجريبي)</b>
+            </div>
+            <div class="spec-pill">
+              <small>معدل الترشيح الكبيبي الطبيعي (GFR)</small>
+              <b>90 - 120 مل/دقيقة</b>
+            </div>
+            <div class="spec-pill">
+              <small>حالة الترشيح والاتصال</small>
+              <b class="spec-conn-safe">متوازن ومشفر (99.6%)</b>
+              <b class="spec-conn-fault">تنبيه اضطراب ضغط / تدفق</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="device-lab">
+        <div class="lab-controls">
+          <button type="button" class="cbtn c1" id="tourBtn">▶ جولة داخل وحدة الترشيح</button>
+          <button type="button" class="cbtn c2" id="labelBtn">🏷 الأجزاء</button>
+          <button type="button" class="cbtn c3" id="resetBtn">↺ إعادة</button>
+          <button type="button" class="cbtn c4" id="caseBtn">👁 إخفاء الغلاف</button>
+        </div>
+
+        <div class="lab-sliders">
+          <div class="lab-card">
+            <label for="sExp">فصل طبقات الكبسولة (تفكيك)</label>
+            <input type="range" id="sExp" min="0" max="100" value="0" />
+          </div>
+          <div class="lab-card">
+            <label for="sZoom">التقريب على الأغشية والمسارات</label>
+            <input type="range" id="sZoom" min="60" max="180" value="100" />
+          </div>
+        </div>
+
+        <div class="parts-tabs">
+          <label for="ptMembrane" class="ptab">حزمة الأغشية المرشحة</label>
+          <label for="ptPump" class="ptab">مضخة الجريان</label>
+          <label for="ptLines" class="ptab">مسار الدخول والترشيح</label>
+          <label for="ptSensor" class="ptab">حساس الضغط والتدفق</label>
+          <label for="ptTelemetry" class="ptab">الاتصال والتتبع</label>
+        </div>
+
+        <div class="lab-info">
+          <div class="part-pane pane-membrane">
+            <h3>حزمة الأغشية المرشحة (Semi-Permeable Membrane)</h3>
+            <p>أغشية مجهرية تسمح بمرور الماء والفضلات الذائبة وفق حجم المسام وتمنع فقدان المكونات الأساسية.</p>
+          </div>
+          <div class="part-pane pane-pump">
+            <h3>مضخة الجريان (Perfusion / Flow Drive)</h3>
+            <p>تدفع السائل بمعدل منتظم ومضبوط عبر مسار الترشيح للحفاظ على ثبات التبادل وسرعة الجريان.</p>
+          </div>
+          <div class="part-pane pane-lines">
+            <h3>مسار الدخول والترشيح (Inlet & Filtrate Lines)</h3>
+            <p>يفصل بين مسار الدخول للتنقية ومسار خروج السائل المرشح لمنع أي اختلاط أو تراجع في التدفق.</p>
+          </div>
+          <div class="part-pane pane-sensor">
+            <h3>حساس الضغط والتدفق (Pressure & Flow Sensor)</h3>
+            <p>يقيس فرق الضغط ومعدل التدفق لحظياً لاكتشاف أي مقاومة أو انسداد أو تغير في كفاءة الترشيح.</p>
+          </div>
+          <div class="part-pane pane-telemetry">
+            <h3>الاتصال والتتبع (Telemetry)</h3>
+            <p>ينقل مؤشرات الجريان والضغط وحالة التنبيهات بشكل مشفر لمتابعة الأداء من الفريق الطبي.</p>
+          </div>
+        </div>
+
+        <h3 class="lab-title">⚡ الدوائر والمراقبة داخل وحدة الكلية الصناعية</h3>
+        <p class="muted-note">مرّر الماوس على أي دائرة لتشغيل حركتها وقراءة وظيفتها في الترشيح.</p>
+
+<div class="circuits">
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M5 35H38M38 22V48M46 22V48M46 35H72L79 20L87 50L95 35H175" />
+      <text x="6" y="66">مؤقت الترشيح</text>
+    </svg>
+    <h4>مؤقت دورات الترشيح والتوازن (Cycle Timer)</h4>
+    <p>يضبط توقيت دورات التنقية وتبادل السوائل بشكل منتظم ومستمر.</p>
+    <p class="benefit">الفائدة: الحفاظ على ثبات معدل التنقية على مدار اليوم.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M22 14V56L84 35Z" />
+      <path d="M5 25H22M5 45H22M84 35H175" />
+      <text x="6" y="66">مضخم الاستشعار</text>
+    </svg>
+    <h4>مضخم إشارات التدفق والتركيز (Sensor Amp)</h4>
+    <p>يكبّر إشارات حساسات التدفق والضغط والتركيز الحيوي لقراءتها بدقة.</p>
+    <p class="benefit">الفائدة: رصد أي تغير مبكر في كفاءة الترشيح أو السوائل.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M55 15H92Q128 15 128 35Q128 55 92 55H55Z" />
+      <path d="M5 25H55M5 45H55M128 35H175" />
+      <text x="6" y="66">منطق التوازن</text>
+    </svg>
+    <h4>منطق التحكم وتوازن السوائل (Balance Logic)</h4>
+    <p>يوازن بين إزالة الفضلات وحفظ السوائل والأملاح ويوقف الدورة عند أي خلل.</p>
+    <p class="benefit">الفائدة: منع الجفاف أو تراكم السوائل وحماية المريض.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M5 35H58M58 20V50M68 20V50M68 35H104L111 24L119 46L127 35H175" />
+      <text x="6" y="66">مشغل الضخ</text>
+    </svg>
+    <h4>دائرة تشغيل مضخة الترشيح (Pump Driver)</h4>
+    <p>تولّد نبضات مضبوطة لتشغيل مضخة السوائل والغشاء الترشيحي بثبات.</p>
+    <p class="benefit">الفائدة: ضمان معدل تدفق منتظم وآمن داخل الوحدة.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M5 35H48M48 22V48M56 22V48M56 35H75" />
+      <rect x="75" y="20" width="46" height="30" />
+      <path d="M121 35H175" />
+      <text x="6" y="66">الضغط والبطارية</text>
+    </svg>
+    <h4>مراقبة الضغط والبطارية الاحتياطية</h4>
+    <p>تراقب ضغط المسار وحالة البطارية الاحتياطية وتطلق تنبيهاً عند أي ارتفاع أو انخفاض.</p>
+    <p class="benefit">الفائدة: استمرارية التشغيل الآمن وتنبيه مبكر لأي انسداد.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70">
+      <path d="M5 35H48L58 16L70 54L82 16L94 54L106 35H122" />
+      <rect x="122" y="22" width="36" height="26" />
+      <path d="M158 35H175" />
+      <text x="6" y="66">الاتصال والتشفير</text>
+    </svg>
+    <h4>دائرة الاتصال المشفر (Telemetry)</h4>
+    <p>ترسل بيانات الترشيح والتنبيهات بشكل مشفر لمتابعة الحالة عن بعد.</p>
+    <p class="benefit">الفائدة: متابعة دقيقة ومستمرة دون تعقيد إضافي.</p>
+  </div>
+</div>
+      </div>
+    </div>
+
+    <div class="vitals-card">
+      <div class="vitals-header">
+        <h3>مؤشرات الكلية والحالة الحيوية</h3>
+        <label for="faultToggle" class="btn-fault">
+          <span class="fault-trigger">⚠️ محاكاة خلل في التدفق أو الضغط</span>
+          <span class="fault-reset">✅ إعادة القراءات إلى الوضع الطبيعي</span>
+        </label>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-box">
+          <small>معدل التدفق والترشيح</small>
+          <div class="vital-val val-primary-safe">104 mL/min</div>
+          <div class="vital-val val-primary-fault">64 mL/min</div>
+          <div class="vital-status st-safe">جريان وترشيح منتظم</div>
+          <div class="vital-status st-fault alert-text">انخفاض في معدل الجريان - تنبيه</div>
+        </div>
+
+        <div class="vital-box">
+          <small>كفاءة الغشاء والطاقة</small>
+          <div class="vital-val">92%</div>
+          <div class="vital-status st-safe">الأغشية والبطارية بحالة جيدة</div>
+          <div class="vital-status st-fault alert-text">تحقق من كفاءة الغشاء أو المسار</div>
+        </div>
+
+        <div class="vital-box">
+          <small>استقرار الضغط والاتصال</small>
+          <div class="vital-val val-sig-safe">99.6%</div>
+          <div class="vital-val val-sig-fault">61.0%</div>
+          <div class="vital-status st-safe">الضغط والاتصال مستقران</div>
+          <div class="vital-status st-fault alert-text">ارتفاع / اضطراب في ضغط المسار</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lifestyle-card">
+      <h3>النظام الغذائي والتمارين لمرضى الكلية الصناعية</h3>
+      <div class="lifestyle-grid">
+        <div class="sub-panel">
+          <h4>🥗 الأطعمة المسموحة والصحية</h4>
+          <ul>
+            <li>الالتزام بكمية السوائل المحددة بدقة من الطبيب المعالج.</li>
+            <li>تقليل الصوديوم والأطعمة المصنعة والمخللات لتجنب احتباس السوائل.</li>
+            <li>موازنة البوتاسيوم والفسفور حسب نتائج التحاليل الدورية.</li>
+            <li>اختيار بروتين مناسب وموزون دون إفراط وفق إرشادات الطبيب.</li>
+          </ul>
+        </div>
+
+        <div class="sub-panel">
+          <h4>🏃 النشاط البدني والتمارين</h4>
+          <div class="exercise-box">
+            <b>مشي خفيف ومنتظم</b>
+            <small>20 - 30 دقيقة حسب التحمل وتوصية الطبيب.</small>
+          </div>
+          <div class="exercise-box">
+            <b>تمارين إطالة وتنفس هادئ</b>
+            <small>لدعم الدورة الدموية وتقليل الإجهاد العام.</small>
+          </div>
+          <div class="warn-strip">
+            تجنب أي ضغط أو صدمات على موضع الجهاز والالتزام بمواعيد الفحوصات والتحاليل.
+          </div>
+        </div>
+      </div>
+
+      <a href="3.html" class="next-step-btn">
+        الانتقال إلى مواعيد الكشوفات والتنبيهات ←
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+
+  <script>
+  (function () {
+    var dm = document.getElementById("darkModeToggle");
+    if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+    dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+
+    document.getElementById("barName").textContent = localStorage.getItem("sc_name") || "";
+    document.getElementById("barEnc").textContent = localStorage.getItem("sc_enc") || "";
+    document.getElementById("barPhone").textContent = localStorage.getItem("sc_phone") || "";
+    localStorage.setItem("sc_dev", "devKidney");
+
+    var fault = document.getElementById("faultToggle");
+    if (localStorage.getItem("sc_fault") === "1") fault.checked = true;
+    fault.addEventListener("change", function () {
+      localStorage.setItem("sc_fault", fault.checked ? "1" : "0");
+      if (fault.checked) {
+        localStorage.setItem("sc_auto_sos", "1");
+        setTimeout(function () { if (fault.checked) window.location.href = "5.html"; }, 3500);
+      }
+    });
+
+    var $  = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var viewer = $("#viewer");
+    if (!viewer) return;
+
+    var dev = $("#device"), spinChk = $("#spinToggle"), caption = $("#caption"), tourBtn = $("#tourBtn"), sExp = $("#sExp"), sZoom = $("#sZoom");
+
+    $$(".part[data-depth]", dev).forEach(function (p) {
+      var d = +p.dataset.depth, step = 4;
+      for (var z = step; z <= d; z += step) {
+        var sl = document.createElement("div");
+        sl.className = "sl";
+        sl.style.transform = "translateZ(" + (-z) + "px)";
+        p.appendChild(sl);
+      }
+    });
+
+    var rx = -15, ry = 25, zoom = 1, exp = 0, drag = null;
+    function autoOn() { return !(spinChk && spinChk.checked); }
+    function paint() {
+      dev.style.setProperty("--rx", rx + "deg");
+      dev.style.setProperty("--ry", ry + "deg");
+      dev.style.setProperty("--zoom", zoom);
+      dev.style.setProperty("--e", exp);
+    }
+    paint();
+
+    viewer.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, rx: rx, ry: ry }; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      ry = drag.ry + (e.clientX - drag.x) * 0.5;
+      rx = Math.max(-80, Math.min(80, drag.rx - (e.clientY - drag.y) * 0.5));
+      paint();
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) {
+        var hit = document.elementsFromPoint(e.clientX, e.clientY)
+          .map(function (n) { return n.closest ? n.closest(".part[data-tab]") : null; })
+          .filter(Boolean)[0];
+        if (hit && viewer.contains(hit)) {
+          $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+          hit.classList.add("sel");
+          showTab(hit.dataset.tab);
+        }
+      }
+      osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+      drag = null;
+    });
+
+    viewer.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001));
+      if (sZoom) sZoom.value = zoom * 100;
+      paint();
+    }, { passive: false });
+
+    if (sExp) sExp.addEventListener("input", function (e) { exp = e.target.value / 100; paint(); });
+    if (sZoom) sZoom.addEventListener("input", function (e) { zoom = e.target.value / 100; paint(); });
+
+    var AMP = 26, osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+    setInterval(function () {
+      if (!autoOn() || drag) return;
+      osc += 0.035;
+      ry = AMP * Math.sin(osc);
+      paint();
+    }, 40);
+
+    $("#labelBtn").addEventListener("click", function () { viewer.classList.toggle("labels"); });
+    $("#caseBtn").addEventListener("click", function () { viewer.classList.toggle("hide-case"); });
+
+    var TOUR = [
+      { sel: ".membrane-core", t: "حزمة الأغشية المرشحة: تفصل الفضلات والماء الزائد عبر مسام دقيقة", tab: "membrane" },
+      { sel: ".flow-pump",     t: "مضخة الجريان: تحافظ على سرعة تدفق منتظمة عبر وحدة الترشيح", tab: "pump" },
+      { sel: ".flow-lines",    t: "مسار الدخول والترشيح: يوجّه سائل التغذية وخروج السائل المرشح", tab: "lines" },
+      { sel: ".sensor-unit",   t: "حساس الضغط والتدفق: يراقب ضغط المسار ومعدل الترشيح لحظياً", tab: "sensor" },
+      { sel: ".cartridge.wall",t: "جدار الكبسولة والاتصال: يحمي المكونات ويبث المؤشرات مشفرة", tab: "telemetry" }
+    ];
+    var tourI = 0, TOUR_LABEL = "▶ جولة داخل وحدة الترشيح";
+    function tourStop() {
+      tourI = 0;
+      if (caption) caption.style.display = "none";
+      tourBtn.textContent = TOUR_LABEL;
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim"); });
+    }
+    function tourStep() {
+      var s = TOUR[tourI % TOUR.length]; tourI++;
+      $$(".part", dev).forEach(function (p) { p.classList.add("dim"); });
+      var el = $(s.sel, dev);
+      if (el) el.classList.remove("dim");
+      $$(".cartridge", dev).forEach(function (c) { c.classList.add("dim"); });
+      if (caption) { caption.textContent = s.t + "  (" + tourI + "/" + TOUR.length + ")"; caption.style.display = "block"; }
+      showTab(s.tab);
+      tourBtn.textContent = tourI < TOUR.length ? "◀ الجزء التالي (" + tourI + "/" + TOUR.length + ")" : "⏹ إنهاء الجولة";
+    }
+    tourBtn.addEventListener("click", function () {
+      if (tourI >= TOUR.length) return tourStop();
+      if (tourI === 0) { exp = 1; if (sExp) sExp.value = 100; paint(); }
+      tourStep();
+    });
+
+    $("#resetBtn").addEventListener("click", function () {
+      tourStop();
+      rx = -15; ry = 25; zoom = 1; exp = 0;
+      if (sExp) sExp.value = 0;
+      if (sZoom) sZoom.value = 100;
+      viewer.classList.remove("labels", "hide-case");
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim", "sel"); });
+      paint();
+    });
+
+    var TAB_RADIO = { membrane: "ptMembrane", pump: "ptPump", lines: "ptLines", sensor: "ptSensor", telemetry: "ptTelemetry" };
+    function showTab(t) {
+      var r = document.getElementById(TAB_RADIO[t]);
+      if (r) r.checked = true;
+    }
+    $$(".part[data-tab]", dev).forEach(function (p) {
+      p.addEventListener("click", function () {
+        $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+        p.classList.add("sel");
+        showTab(p.dataset.tab);
+      });
+    });
+  })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

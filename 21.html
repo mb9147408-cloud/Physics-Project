@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - مضخة الأنسولين المزروعة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="2.CSS" />
+  <script>
+    if (localStorage.getItem("sc_logged") !== "1") {
+      window.location.replace("1.html");
+    }
+  </script>
+  <style>
+    /* شكل مختلف عن منظم القلب: وحدة مزروعة مستطيلة بخزان أسطواني ومكبس وقسطرة واحدة */
+    .viewer.implant-pump .device {
+      width: 250px;
+      height: 310px;
+      margin-top: 64px;
+    }
+    .viewer.implant-pump .part:hover,
+    .viewer.implant-pump .part.sel {
+      box-shadow: 0 0 16px 2px #38bdf8;
+    }
+    .viewer.implant-pump .part.catheter-line:hover svg,
+    .viewer.implant-pump .part.catheter-line.sel svg {
+      filter: drop-shadow(0 0 6px #38bdf8);
+    }
+
+    /* الغلاف المزروع المستطيل بحواف دائرية */
+    .viewer.implant-pump .implant-body {
+      left: 26px; top: 102px; width: 198px; height: 184px;
+      border-radius: 36px;
+    }
+    .viewer.implant-pump .implant-body.back {
+      background: linear-gradient(155deg, #27446b, #111c2e);
+      border: 2px solid #3b5982;
+      transform: translateZ(calc(var(--e, 0) * -115px - 16px));
+    }
+    .viewer.implant-pump .implant-body.front {
+      background: linear-gradient(155deg, rgba(186, 230, 253, 0.22), rgba(56, 189, 248, 0.07));
+      border: 2px solid rgba(125, 211, 252, 0.5);
+      transform: translateZ(calc(var(--e, 0) * 145px + 16px));
+      pointer-events: none;
+    }
+    .viewer.implant-pump .implant-body.wall {
+      transform: translateZ(16px);
+      pointer-events: none;
+    }
+    .viewer.implant-pump .implant-body.wall .sl {
+      border: 3px solid #7dd3fc;
+      background: transparent;
+    }
+    .viewer.implant-pump.hide-case .implant-body {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* خزان الأنسولين الأسطواني الداخلي */
+    .viewer.implant-pump .insulin-tank {
+      left: 44px; top: 126px; width: 92px; height: 136px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(240, 249, 255, 0.88), rgba(56, 189, 248, 0.45));
+      border: 2px solid #bae6fd;
+      color: #082f49;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-align: center;
+      padding-top: 12px;
+      transform: translateZ(calc(var(--e, 0) * 40px + 4px));
+      overflow: hidden;
+    }
+    .viewer.implant-pump .insulin-tank .fluid-level {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 74%;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.45), rgba(3, 105, 161, 0.75));
+      border-top: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .viewer.implant-pump .insulin-tank span,
+    .viewer.implant-pump .insulin-tank small {
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+    .viewer.implant-pump .insulin-tank small {
+      font-size: 0.56rem;
+      font-weight: 700;
+    }
+
+    /* مكبس الدفع المتحرك داخل الخزان */
+    .viewer.implant-pump .drive-piston {
+      left: 54px; top: 150px; width: 72px; height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #64748b, #f8fafc, #475569);
+      border: 1px solid #e2e8f0;
+      transform: translateZ(calc(var(--e, 0) * 70px + 8px));
+    }
+
+    /* وحدة الدفع والتحكم والاتصال */
+    .viewer.implant-pump .pump-core {
+      left: 146px; top: 126px; width: 60px; height: 136px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid #38bdf8;
+      color: #e0f2fe;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 4px;
+      transform: translateZ(calc(var(--e, 0) * -35px + 4px));
+    }
+    .viewer.implant-pump .pump-core .actuator {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      border-right-color: #67e8f9;
+    }
+    .viewer.implant-pump .pump-core .rate-tag {
+      background: #06283d;
+      color: #67e8f9;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.62rem;
+    }
+
+    /* منفذ الخروج وأنبوب القسطرة المزروع */
+    .viewer.implant-pump .catheter-line {
+      left: 15px; top: -54px; width: 220px; height: 160px;
+      transform: translateZ(calc(var(--e, 0) * 25px + 6px));
+      overflow: visible;
+    }
+    .viewer.implant-pump .catheter-line svg {
+      width: 220px; height: 160px;
+      overflow: visible;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+  <input type="checkbox" id="faultToggle" class="state-input" />
+  <input type="checkbox" id="spinToggle" class="state-input" />
+
+  <input type="radio" name="partTab" id="ptTank" class="state-input" checked />
+  <input type="radio" name="partTab" id="ptPiston" class="state-input" />
+  <input type="radio" name="partTab" id="ptCore" class="state-input" />
+  <input type="radio" name="partTab" id="ptCatheter" class="state-input" />
+  <input type="radio" name="partTab" id="ptTelemetry" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="21.html" class="nav-btn active">لوحة المضخة والمؤشرات</a>
+        <a href="3.html" class="nav-btn">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn nav-fa-lbl">🚑 الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="patient-bar">
+      <div class="patient-meta">
+        <span class="pill-tag">المريض: <span id="barName"></span></span>
+        <span class="pill-tag">رقم التشفير: <span id="barEnc"></span></span>
+        <span class="pill-tag">الموبايل: <span id="barPhone"></span></span>
+      </div>
+      <a href="1.html" class="btn-edit">تعديل البيانات</a>
+    </div>
+
+    <div class="device-overview-card">
+      <div class="overview-top">
+        <h2>💧 مضخة الأنسولين المزروعة الذكية (Implantable Insulin Pump)</h2>
+
+        <label for="spinToggle" class="btn-ghost">
+          <span class="spin-stop">إيقاف الدوران التلقائي</span>
+          <span class="spin-play">تشغيل الدوران التلقائي</span>
+        </label>
+      </div>
+
+      <div class="overview-grid">
+        <div class="viewer implant-pump" id="viewer">
+          <div class="caption" id="caption"></div>
+          <div class="scene">
+            <div class="device" id="device">
+              <div class="part catheter-line" data-name="قسطرة التوصيل المزروعة" data-tab="catheter">
+                <svg viewBox="0 0 220 160" aria-hidden="true">
+                  <path d="M90 154 V102 C90 64 56 54 56 18" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="56" cy="16" r="6" fill="#67e8f9"/>
+                </svg>
+              </div>
+              <div class="part implant-body back" data-name="الغلاف الخلفي المزروع" data-tab="core"></div>
+              <div class="part insulin-tank" data-name="خزان الأنسولين" data-tab="tank" data-depth="20">
+                <div class="fluid-level"></div>
+                <span>RESERVOIR</span>
+                <small>INSULIN CELL</small>
+              </div>
+              <div class="part drive-piston" data-name="مكبس الدفع" data-tab="piston" data-depth="12"></div>
+              <div class="part pump-core" data-name="وحدة الدفع والاتصال" data-tab="core" data-depth="22">
+                <div class="actuator"></div>
+                <span class="rate-tag">0.9 U/h</span>
+              </div>
+              <div class="part implant-body wall" data-name="جدار الحماية المزروع" data-tab="telemetry" data-depth="28"></div>
+              <div class="part implant-body front"></div>
+            </div>
+          </div>
+          <div class="vhint">اضغط على جزء داخل المضخة لشرحه • اسحب للدوران • العجلة للتقريب</div>
+        </div>
+
+        <div class="info-box">
+          <h3>آلية عمل مضخة الأنسولين المزروعة والمواصفات</h3>
+          <p>
+            وحدة مزروعة داخل الجسم تضم خزاناً للأنسولين ومكبس دفع محكوماً إلكترونياً لتوصيل الجرعات القاعدية والتصحيحية
+            بدقة وانتظام عبر قسطرة إلى تجويف البطن (البريتون)، مع مراقبة ضغط المسار وتشفير قناة المتابعة اللاسلكية. وتُعاد تعبئة الخزان كل 3 أشهر تقريباً بأنسولين مركّز (U-400)، وتعمل بطاريتها نحو 7-10 سنوات.
+          </p>
+
+          <div class="specs-row">
+            <div class="spec-pill">
+              <small>فترة إعادة التعبئة والبطارية</small>
+              <b>تعبئة كل 3 أشهر / بطارية 7-10 سنوات</b>
+            </div>
+            <div class="spec-pill">
+              <small>الحجم التقريبي</small>
+              <b>قرص بقطر 8 سم وسماكة 2 سم</b>
+            </div>
+            <div class="spec-pill">
+              <small>معدل الضخ القاعدي الطبيعي</small>
+              <b>0.8 - 2.2 وحدة/ساعة</b>
+            </div>
+            <div class="spec-pill">
+              <small>حالة الضخ والاتصال</small>
+              <b class="spec-conn-safe">منتظم ومشفر (99.8%)</b>
+              <b class="spec-conn-fault">تنبيه اضطراب ضخ / سكر</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="device-lab">
+        <div class="lab-controls">
+          <button type="button" class="cbtn c1" id="tourBtn">▶ جولة داخل المضخة المزروعة</button>
+          <button type="button" class="cbtn c2" id="labelBtn">🏷 الأجزاء</button>
+          <button type="button" class="cbtn c3" id="resetBtn">↺ إعادة</button>
+          <button type="button" class="cbtn c4" id="caseBtn">👁 إخفاء الغلاف</button>
+        </div>
+
+        <div class="lab-sliders">
+          <div class="lab-card">
+            <label for="sExp">فتح طبقات المضخة (تفكيك)</label>
+            <input type="range" id="sExp" min="0" max="100" value="0" />
+          </div>
+          <div class="lab-card">
+            <label for="sZoom">التقريب على الخزان والمكبس</label>
+            <input type="range" id="sZoom" min="60" max="180" value="100" />
+          </div>
+        </div>
+
+        <div class="parts-tabs">
+          <label for="ptTank" class="ptab">خزان الأنسولين</label>
+          <label for="ptPiston" class="ptab">مكبس الدفع</label>
+          <label for="ptCore" class="ptab">وحدة الدفع والتحكم</label>
+          <label for="ptCatheter" class="ptab">قسطرة التوصيل</label>
+          <label for="ptTelemetry" class="ptab">الغلاف والاتصال المشفر</label>
+        </div>
+
+        <div class="lab-info">
+          <div class="part-pane pane-tank">
+            <h3>خزان الأنسولين (Reservoir)</h3>
+            <p>يحتفظ بالأنسولين داخل الوحدة المزروعة ويسمح بمتابعة السائل المتبقي وإعادة تعبئته وفق الجدول الطبي.</p>
+          </div>
+          <div class="part-pane pane-piston">
+            <h3>مكبس الدفع (Drive Piston)</h3>
+            <p>يتحرك بخطوات دقيقة لدفع كميات محددة من الأنسولين نحو قناة التوصيل دون تذبذب في الجرعة.</p>
+          </div>
+          <div class="part-pane pane-core">
+            <h3>وحدة الدفع والتحكم (Actuator & MCU)</h3>
+            <p>تنظم توقيت ومقدار كل دفعة بناءً على الجرعة القاعدية والجرعات المطلوبة ومراقبة ضغط السائل.</p>
+          </div>
+          <div class="part-pane pane-catheter">
+            <h3>قسطرة التوصيل (Delivery Catheter)</h3>
+            <p>تنقل الأنسولين من الخزان الداخلي إلى تجويف البطن (البريتون) حيث يُمتص بسرعة وثبات عبر الأوعية المبطنة له.</p>
+          </div>
+          <div class="part-pane pane-telemetry">
+            <h3>الغلاف والاتصال المشفر (Telemetry)</h3>
+            <p>يحمي المكونات الداخلية ويبث حالة الضخ والتنبيهات بشكل مشفر لمتابعة المريض والطبيب.</p>
+          </div>
+        </div>
+
+        <h3 class="lab-title">⚡ الدوائر والميكانيزمات داخل مضخة الأنسولين المزروعة</h3>
+        <p class="muted-note">مرّر الماوس على أي دائرة لتشغيل حركتها وقراءة وظيفتها.</p>
+
+<div class="circuits">
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="وحدة التحكم والتوقيت">
+      <path d="M5 35H35M145 35H175"/>
+      <rect x="35" y="14" width="110" height="42" rx="6"/>
+      <circle cx="59" cy="35" r="12"/>
+      <path d="M59 27V35L65 39M83 28H132M83 36H124M83 44H116"/>
+      <text x="6" y="66">تحكم وتوقيت</text>
+    </svg>
+    <h4>دائرة التحكم والتوقيت</h4>
+    <p>تنظم إشارات التحكم الداخلية في النموذج التعليمي.</p>
+    <p class="benefit">الفائدة: توضح كيف تنسّق وحدة التحكم بين أجزاء النظام.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="دائرة مشغل آلية الدفع">
+      <path d="M5 35H35M95 35H114M147 35H175"/>
+      <rect x="35" y="18" width="60" height="34" rx="5"/>
+      <circle cx="130" cy="35" r="16"/>
+      <path d="M123 35H137M130 28V42M147 28V42M155 28V42"/>
+      <text x="6" y="66">مشغل الدفع</text>
+    </svg>
+    <h4>دائرة مشغّل آلية الدفع</h4>
+    <p>تمثل انتقال إشارة التحكم إلى المشغّل الذي يحرك المكبس في الرسم التوضيحي.</p>
+    <p class="benefit">الفائدة: تربط بين الإشارة الإلكترونية والحركة الميكانيكية.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="واجهة مراقبة الخزان والمسار">
+      <path d="M5 24H35M5 46H35M145 35H175"/>
+      <rect x="35" y="14" width="110" height="42" rx="5"/>
+      <path d="M51 23V47M60 23V47M72 35H91L99 25L107 45L115 35H130"/>
+      <text x="6" y="66">الخزان والمسار</text>
+    </svg>
+    <h4>واجهة مراقبة الخزان والمسار</h4>
+    <p>تمثل قراءة حالة الخزان أو مسار التوصيل، ولا تفترض وجود حساس سكر داخل المضخة.</p>
+    <p class="benefit">الفائدة: تشرح متابعة حالة أجزاء التوصيل في النموذج.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="دائرة مراقبة الحالة والتنبيه">
+      <path d="M5 22H43M5 48H43M117 35H137"/>
+      <rect x="43" y="15" width="74" height="40" rx="5"/>
+      <path d="M56 27H104M56 35H96M56 43H88"/>
+      <path d="M137 31L151 20L165 31V48H137Z"/>
+      <path d="M143 48V53H159V48"/>
+      <text x="6" y="66">مراقبة وتنبيه</text>
+    </svg>
+    <h4>دائرة مراقبة الحالة والتنبيه</h4>
+    <p>تمثل اكتشاف حالة افتراضية غير طبيعية وإظهار تنبيه داخل المحاكاة.</p>
+    <p class="benefit">الفائدة: توضح أهمية التنبيه عند وجود خلل في النموذج.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="دائرة إدارة الطاقة">
+      <path d="M5 35H33M65 35H82M137 35H175"/>
+      <rect x="33" y="20" width="32" height="30" rx="3"/>
+      <path d="M65 29V41"/>
+      <rect x="82" y="15" width="55" height="40" rx="5"/>
+      <path d="M94 27H125M94 35H125M94 43H117"/>
+      <text x="6" y="66">إدارة الطاقة</text>
+    </svg>
+    <h4>دائرة إدارة الطاقة</h4>
+    <p>تمثل توزيع الطاقة من المصدر إلى الوحدات الإلكترونية في الرسم.</p>
+    <p class="benefit">الفائدة: تشرح دور الطاقة في تشغيل أجزاء النظام.</p>
+  </div>
+
+  <div class="circuit">
+    <svg viewBox="0 0 180 70" role="img" aria-label="دائرة سجل الحالة والاتصال">
+      <path d="M5 35H42M112 35H132"/>
+      <rect x="42" y="17" width="70" height="36" rx="5"/>
+      <path d="M55 27H99M55 35H99M55 43H90"/>
+      <path d="M148 47Q132 35 148 23M157 52Q136 35 157 18M166 57Q139 35 166 13"/>
+      <text x="6" y="66">سجل واتصال</text>
+    </svg>
+    <h4>دائرة سجل الحالة والاتصال</h4>
+    <p>تمثل حفظ حالة المحاكاة أو اتصالًا اختياريًا بوحدة خارجية عند دعم النظام له.</p>
+    <p class="benefit">الفائدة: توضح متابعة الحالة؛ وحساس السكر، إن وُجد، يُعرض كوحدة منفصلة.</p>
+  </div>
+
+</div>
+      </div>
+    </div>
+
+    <div class="vitals-card">
+      <div class="vitals-header">
+        <h3>مؤشرات المضخة والحالة الحيوية</h3>
+        <label for="faultToggle" class="btn-fault">
+          <span class="fault-trigger">⚠️ محاكاة خلل في الضخ أو السكر</span>
+          <span class="fault-reset">✅ إعادة القراءات إلى الوضع الطبيعي</span>
+        </label>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-box">
+          <small>مستوى السكر بالدم</small>
+          <div class="vital-val val-primary-safe">108 mg/dL</div>
+          <div class="vital-val val-primary-fault">52 mg/dL</div>
+          <div class="vital-status st-safe">ضمن النطاق المستهدف</div>
+          <div class="vital-status st-fault alert-text">هبوط في السكر - تنبيه عاجل</div>
+        </div>
+
+        <div class="vital-box">
+          <small>مستوى الخزان والبطارية</small>
+          <div class="vital-val">82%</div>
+          <div class="vital-status st-safe">السعة والطاقة مستقرتان</div>
+          <div class="vital-status st-fault alert-text">تحقق من الخزان أو ضغط المسار</div>
+        </div>
+
+        <div class="vital-box">
+          <small>استقرار الضخ والاتصال</small>
+          <div class="vital-val val-sig-safe">99.8%</div>
+          <div class="vital-val val-sig-fault">59.5%</div>
+          <div class="vital-status st-safe">ضخ منتظم واتصال مشفر</div>
+          <div class="vital-status st-fault alert-text">اضطراب في الضخ أو الإشارة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lifestyle-card">
+      <h3>النظام الغذائي والتمارين لمستخدمي مضخة الأنسولين المزروعة</h3>
+      <div class="lifestyle-grid">
+        <div class="sub-panel">
+          <h4>🥗 الأطعمة المسموحة والصحية</h4>
+          <ul>
+            <li>خضروات ورقية وألياف لتنظيم استجابة السكر بعد الوجبات.</li>
+            <li>بروتينات صحية ودهون مفيدة (زيت زيتون، مكسرات، أسماك).</li>
+            <li>تنظيم الكربوهيدرات والوجبات وفق خطة الطبيب المعالج.</li>
+            <li>شرب الماء بانتظام وتجنب السكريات المفاجئة غير المحسوبة.</li>
+          </ul>
+        </div>
+
+        <div class="sub-panel">
+          <h4>🏃 النشاط البدني والتمارين</h4>
+          <div class="exercise-box">
+            <b>المشي المنتظم اليومي</b>
+            <small>20 - 30 دقيقة لدعم التمثيل الغذائي واستقرار الجلوكوز.</small>
+          </div>
+          <div class="exercise-box">
+            <b>متابعة السكر قبل وبعد النشاط</b>
+            <small>التنسيق مع الطبيب لأي تعديل في الجرعات قبل المجهود.</small>
+          </div>
+          <div class="warn-strip">
+            تجنب الصدمات المباشرة على موضع الزراعة والالتزام بمواعيد المتابعة والتعبئة الدورية.
+          </div>
+        </div>
+      </div>
+
+      <a href="3.html" class="next-step-btn">
+        الانتقال إلى مواعيد الكشوفات والتنبيهات ←
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+
+  <script>
+  (function () {
+    var dm = document.getElementById("darkModeToggle");
+    if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+    dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+
+    document.getElementById("barName").textContent = localStorage.getItem("sc_name") || "";
+    document.getElementById("barEnc").textContent = localStorage.getItem("sc_enc") || "";
+    document.getElementById("barPhone").textContent = localStorage.getItem("sc_phone") || "";
+    localStorage.setItem("sc_dev", "devInsulin");
+
+    var fault = document.getElementById("faultToggle");
+    if (localStorage.getItem("sc_fault") === "1") fault.checked = true;
+    fault.addEventListener("change", function () {
+      localStorage.setItem("sc_fault", fault.checked ? "1" : "0");
+      if (fault.checked) {
+        localStorage.setItem("sc_auto_sos", "1");
+        setTimeout(function () { if (fault.checked) window.location.href = "5.html"; }, 3500);
+      }
+    });
+
+    var $  = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var viewer = $("#viewer");
+    if (!viewer) return;
+
+    var dev = $("#device"), spinChk = $("#spinToggle"), caption = $("#caption"), tourBtn = $("#tourBtn"), sExp = $("#sExp"), sZoom = $("#sZoom");
+
+    $$(".part[data-depth]", dev).forEach(function (p) {
+      var d = +p.dataset.depth, step = 4;
+      for (var z = step; z <= d; z += step) {
+        var sl = document.createElement("div");
+        sl.className = "sl";
+        sl.style.transform = "translateZ(" + (-z) + "px)";
+        p.appendChild(sl);
+      }
+    });
+
+    var rx = -15, ry = 25, zoom = 1, exp = 0, drag = null;
+    function autoOn() { return !(spinChk && spinChk.checked); }
+    function paint() {
+      dev.style.setProperty("--rx", rx + "deg");
+      dev.style.setProperty("--ry", ry + "deg");
+      dev.style.setProperty("--zoom", zoom);
+      dev.style.setProperty("--e", exp);
+    }
+    paint();
+
+    viewer.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, rx: rx, ry: ry }; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      ry = drag.ry + (e.clientX - drag.x) * 0.5;
+      rx = Math.max(-80, Math.min(80, drag.rx - (e.clientY - drag.y) * 0.5));
+      paint();
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) {
+        var hit = document.elementsFromPoint(e.clientX, e.clientY)
+          .map(function (n) { return n.closest ? n.closest(".part[data-tab]") : null; })
+          .filter(Boolean)[0];
+        if (hit && viewer.contains(hit)) {
+          $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+          hit.classList.add("sel");
+          showTab(hit.dataset.tab);
+        }
+      }
+      osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+      drag = null;
+    });
+
+    viewer.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001));
+      if (sZoom) sZoom.value = zoom * 100;
+      paint();
+    }, { passive: false });
+
+    if (sExp) sExp.addEventListener("input", function (e) { exp = e.target.value / 100; paint(); });
+    if (sZoom) sZoom.addEventListener("input", function (e) { zoom = e.target.value / 100; paint(); });
+
+    var AMP = 26, osc = Math.asin(Math.max(-1, Math.min(1, ry / AMP)));
+    setInterval(function () {
+      if (!autoOn() || drag) return;
+      osc += 0.035;
+      ry = AMP * Math.sin(osc);
+      paint();
+    }, 40);
+
+    $("#labelBtn").addEventListener("click", function () { viewer.classList.toggle("labels"); });
+    $("#caseBtn").addEventListener("click", function () { viewer.classList.toggle("hide-case"); });
+
+    var TOUR = [
+      { sel: ".insulin-tank", t: "خزان الأنسولين: يحفظ الأنسولين داخل الوحدة المزروعة بانتظام", tab: "tank" },
+      { sel: ".drive-piston", t: "مكبس الدفع: يضغط السائل بخطوات دقيقة دون اندفاع مفاجئ", tab: "piston" },
+      { sel: ".pump-core",    t: "وحدة الدفع والتحكم: تنظم الجرعات وتراقب ضغط المسار", tab: "core" },
+      { sel: ".catheter-line",t: "قسطرة التوصيل: تنقل الأنسولين بانسيابية إلى موضع الضخ", tab: "catheter" },
+      { sel: ".implant-body.wall", t: "الغلاف والاتصال المشفر: يحمي المكونات ويبث التنبيهات بأمان", tab: "telemetry" }
+    ];
+    var tourI = 0, TOUR_LABEL = "▶ جولة داخل المضخة المزروعة";
+    function tourStop() {
+      tourI = 0;
+      if (caption) caption.style.display = "none";
+      tourBtn.textContent = TOUR_LABEL;
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim"); });
+    }
+    function tourStep() {
+      var s = TOUR[tourI % TOUR.length]; tourI++;
+      $$(".part", dev).forEach(function (p) { p.classList.add("dim"); });
+      var el = $(s.sel, dev);
+      if (el) el.classList.remove("dim");
+      $$(".implant-body", dev).forEach(function (c) { c.classList.add("dim"); });
+      if (caption) { caption.textContent = s.t + "  (" + tourI + "/" + TOUR.length + ")"; caption.style.display = "block"; }
+      showTab(s.tab);
+      tourBtn.textContent = tourI < TOUR.length ? "◀ الجزء التالي (" + tourI + "/" + TOUR.length + ")" : "⏹ إنهاء الجولة";
+    }
+    tourBtn.addEventListener("click", function () {
+      if (tourI >= TOUR.length) return tourStop();
+      if (tourI === 0) { exp = 1; if (sExp) sExp.value = 100; paint(); }
+      tourStep();
+    });
+
+    $("#resetBtn").addEventListener("click", function () {
+      tourStop();
+      rx = -15; ry = 25; zoom = 1; exp = 0;
+      if (sExp) sExp.value = 0;
+      if (sZoom) sZoom.value = 100;
+      viewer.classList.remove("labels", "hide-case");
+      $$(".part", dev).forEach(function (p) { p.classList.remove("dim", "sel"); });
+      paint();
+    });
+
+    var TAB_RADIO = { tank: "ptTank", piston: "ptPiston", core: "ptCore", catheter: "ptCatheter", telemetry: "ptTelemetry" };
+    function showTab(t) {
+      var r = document.getElementById(TAB_RADIO[t]);
+      if (r) r.checked = true;
+    }
+    $$(".part[data-tab]", dev).forEach(function (p) {
+      p.addEventListener("click", function () {
+        $$(".part", dev).forEach(function (x) { x.classList.remove("sel"); });
+        p.classList.add("sel");
+        showTab(p.dataset.tab);
+      });
+    });
+  })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

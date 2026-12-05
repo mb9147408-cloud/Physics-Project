@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - المواعيد والتواصل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="3.css" />
+  <script>
+    if (localStorage.getItem("sc_logged") !== "1") {
+      window.location.replace("1.html");
+    }
+  </script>
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+  <input type="checkbox" id="faultToggle" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="2.html" class="nav-btn">لوحة الجهاز والمؤشرات</a>
+        <a href="3.html" class="nav-btn active" style="background: var(--primary-light); color: #0B6FA4;">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn nav-fa-lbl">🚑 الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <div class="comms-grid">
+      <div class="card">
+        <h3>نظام التحكم الذكي واتساب / SMS</h3>
+        <p class="muted-note">
+          رقم الهاتف المسجل للتنبيهات الفورية: <strong id="smsPhone">01012345678</strong>
+        </p>
+        <div class="sms-preview safe-sms">رسالة رعاية الذكية - SMS:
+مرحباً<span id="smsName"></span>، حالة الجهاز مستقرة والقراءات ضمن النطاق الآمن.</div>
+        <div class="sms-preview fault-sms">تنبيه عاجل من رعاية الذكية:
+تم رصد تغير في المؤشرات الحيوية لجهاز المريض، يُرجى المراجعة الطبية الفورية.</div>
+        <label for="faultToggle" class="btn-sms">تبديل حالة التنبيه (آمن / طارئ)</label>
+      </div>
+
+      <div class="card">
+        <h3>جدول الكشوفات الدورية وفحص الجهاز</h3>
+        <div class="appt-item">
+          <div>
+            <b>متابعة برمجة وفحص منظم النبض</b><br />
+            <small class="muted-sub">عيادة كهرباء القلب - 11:00 صباحاً</small>
+          </div>
+          <span class="appt-badge">مؤكد</span>
+        </div>
+        <div class="appt-item">
+          <div>
+            <b>فحص دوري للبطارية وتخطيط القلب</b><br />
+            <small class="muted-sub">مركز القلب المتخصص - 01:30 ظهراً</small>
+          </div>
+          <span class="appt-badge">قادم</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+  
+  <script>
+    (function () {
+      var dm = document.getElementById("darkModeToggle");
+      if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+      dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+
+      var fault = document.getElementById("faultToggle");
+      if (localStorage.getItem("sc_fault") === "1") fault.checked = true;
+      fault.addEventListener("change", function () { localStorage.setItem("sc_fault", fault.checked ? "1" : "0"); });
+
+      var name = localStorage.getItem("sc_name") || "";
+      var phone = localStorage.getItem("sc_phone") || "01012345678";
+      document.getElementById("smsName").textContent = name ? " " + name : "";
+      document.getElementById("smsPhone").textContent = phone;
+    })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+:root {
+  --bg-page: #051124;
+  --panel-bg: rgba(11, 31, 61, 0.84);
+  --panel-border: rgba(56, 189, 248, 0.28);
+  --input-bg: rgba(7, 20, 42, 0.72);
+  --input-border: rgba(56, 189, 248, 0.35);
+  --text-light: #F1F7FF;
+  --text-sub: #A9C2E0;
+  --primary: #0EA5E9;
+  --primary-hover: #38BDF8;
+  --danger: #F87171;
+  --danger-bg: rgba(58, 22, 32, 0.9);
+  --danger-border: #88293D;
+
+  --lift-1: -1px;
+  --lift-2: -2px;
+  --press: scale(0.97);
+  --hover-ring: rgba(56, 189, 248, 0.55);
+  --glow-btn: 0 12px 26px rgba(14, 165, 233, 0.35);
+  --glow-btn-soft: 0 8px 18px rgba(2, 8, 23, 0.55);
+  --glow-card: 0 26px 56px rgba(1, 5, 15, 0.88), 0 0 24px rgba(56, 189, 248, 0.12);
+}
+
+body:has(#darkModeToggle:checked) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    url("bg-digital-light.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-light);
+  line-height: 1.75;
+  transition: color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(180deg, rgba(5, 17, 36, 0.55) 0%, rgba(5, 17, 36, 0.72) 100%),
+    url("bg-digital.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-light);
+  line-height: 1.75;
+  transition: color 0.25s ease;
+}
+
+main.container {
+  flex: 1;
+}
+
+.state-input {
+  display: none;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin-inline: auto;
+}
+
+/* الهيدر */
+.topbar {
+  background: rgba(56, 189, 248, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--panel-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35);
+  margin-bottom: 24px;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.07);
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.brand-title {
+  font-weight: 900;
+  font-size: 1.14rem;
+  color: #FFFFFF;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #E6F0FF;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mode-toggle-btn:hover {
+  transform: translateY(var(--lift-1));
+  border-color: var(--primary-hover);
+  color: var(--primary-hover);
+  box-shadow: var(--glow-btn-soft);
+}
+
+.mode-toggle-btn:active {
+  transform: translateY(0) var(--press);
+}
+
+.mode-icon-dark,
+.mode-text-dark {
+  display: none;
+}
+
+body:has(#darkModeToggle:checked) .mode-icon-light,
+body:has(#darkModeToggle:checked) .mode-text-light {
+  display: none;
+}
+
+body:has(#darkModeToggle:checked) .mode-icon-dark,
+body:has(#darkModeToggle:checked) .mode-text-dark {
+  display: inline;
+}
+
+/* تخطيط الصفحة */
+.entry-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-block: 8px 52px;
+}
+
+.info-container {
+  width: 100%;
+}
+
+/* البانر العلوي بلون واحد */
+.hero-banner {
+  width: 100%;
+  margin-block: 8px 18px;
+  background: rgba(56, 189, 248, 0.32);
+  color: #FFFFFF;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 16px 36px rgba(2, 8, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-banner:hover {
+  box-shadow: var(--glow-card);
+  border-color: var(--hover-ring);
+}
+
+.badge-live {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0A254E;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.hero-banner h1 {
+  font-size: clamp(1.45rem, 2.5vw, 1.88rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #FFFFFF;
+}
+
+.hero-banner p {
+  font-size: 0.94rem;
+  color: #DCEBFC;
+}
+
+/* مستطيل بيانات المريض والجهاز */
+.card.login-container {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 20px 46px rgba(2, 8, 23, 0.55);
+  color: var(--text-light);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card.login-container:hover {
+  border-color: var(--hover-ring);
+  box-shadow: var(--glow-card);
+}
+
+.form-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label,
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #DCEBFC;
+  margin-bottom: 7px;
+}
+
+.field-label {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+  color: var(--text-sub);
+  opacity: 0.85;
+}
+
+.field input:hover {
+  border-color: var(--hover-ring);
+}
+
+.field input:focus {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.device-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.device-choice {
+  display: block;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.device-choice:hover {
+  border-color: var(--primary-hover);
+  transform: translateY(var(--lift-2));
+  box-shadow: var(--glow-btn-soft);
+}
+
+.device-choice:active {
+  transform: translateY(0) var(--press);
+}
+
+.device-choice .d-icon {
+  font-size: 1.45rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.device-choice b {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.device-choice small {
+  color: var(--text-sub);
+  font-size: 0.74rem;
+}
+
+body:has(#devPacemaker:checked) .choice-pacemaker,
+body:has(#devInsulin:checked) .choice-insulin,
+body:has(#devKidney:checked) .choice-kidney {
+  background: rgba(14, 165, 233, 0.24);
+  border-color: var(--primary-hover);
+}
+
+.login-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.btn-primary-full {
+  display: block;
+  text-align: center;
+  width: 100%;
+  border: 0;
+  margin-top: 8px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--glow-btn);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.2s ease;
+}
+
+.btn-primary-full:hover {
+  background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+  transform: translateY(var(--lift-2));
+}
+
+.btn-primary-full:active {
+  transform: translateY(0) var(--press);
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  border-top: 1px solid var(--panel-border);
+  background: rgba(10, 28, 56, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin-top: 36px;
+}
+
+@media (max-width: 600px) {
+  .device-picker {
+    grid-template-columns: 1fr;
+  }
+  .card.login-container {
+    padding: 20px 16px;
+  }
+  .hero-banner {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* الوضع الفاتح الكامل لصفحة التسجيل (يتفعل لما الزر "الوضع الفاتح" يتضغط) */
+body:has(#darkModeToggle:checked) {
+  --panel-bg: rgba(255, 255, 255, 0.90);
+  --panel-border: rgba(11, 111, 164, 0.28);
+  --input-bg: #FFFFFF;
+  --input-border: #9CC3DD;
+  --text-light: #0A254E;
+  --text-sub: #4A6785;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+  --glow-card: 0 18px 40px rgba(10, 37, 78, 0.18), 0 0 18px rgba(14, 165, 233, 0.12);
+}
+body:has(#darkModeToggle:checked) .topbar { background: rgba(255, 255, 255, 0.85) !important; border-bottom-color: rgba(11, 111, 164, 0.25) !important; box-shadow: 0 6px 18px rgba(10, 37, 78, 0.12) !important; }
+body:has(#darkModeToggle:checked) .brand-title,
+body:has(#darkModeToggle:checked) .hero-banner,
+body:has(#darkModeToggle:checked) .hero-banner h1,
+body:has(#darkModeToggle:checked) .card.login-container .form-title,
+body:has(#darkModeToggle:checked) .card.login-container .field input,
+body:has(#darkModeToggle:checked) .card.login-container .device-choice,
+body:has(#darkModeToggle:checked) .mode-toggle-btn { color: #0A254E !important; }
+body:has(#darkModeToggle:checked) .hero-banner p,
+body:has(#darkModeToggle:checked) .card.login-container .field label,
+body:has(#darkModeToggle:checked) .card.login-container .field-label { color: #27456B !important; }
+body:has(#darkModeToggle:checked) .hero-banner { background: rgba(255, 255, 255, 0.82) !important; border-color: rgba(11, 111, 164, 0.28) !important; }
+body:has(#darkModeToggle:checked) .card.login-container { box-shadow: 0 18px 40px rgba(10, 37, 78, 0.18) !important; }
+body:has(#darkModeToggle:checked) .mode-toggle-btn { background: rgba(255, 255, 255, 0.8) !important; border-color: rgba(11, 111, 164, 0.4) !important; }
+body:has(#darkModeToggle:checked) footer { background: rgba(255, 255, 255, 0.88) !important; color: #27456B !important; }
+body:has(#devPacemaker:checked):has(#darkModeToggle:checked) .card.login-container .choice-pacemaker,
+body:has(#devInsulin:checked):has(#darkModeToggle:checked) .card.login-container .choice-insulin,
+body:has(#devKidney:checked):has(#darkModeToggle:checked) .card.login-container .choice-kidney { background: rgba(14, 165, 233, 0.22) !important; border-color: #0284C7 !important; }

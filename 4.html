@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - دعم المستشفيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="4.css" />
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="2.html" class="nav-btn">لوحة الجهاز والمؤشرات</a>
+        <a href="3.html" class="nav-btn">المواعيد والتواصل</a>
+        <a href="4.html" class="nav-btn active">دعم المستشفيات</a>
+        <a href="5.html" class="nav-btn nav-fa-lbl">🚑 الإسعافات الأولية</a>
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <div class="hospitals-card">
+      <h2>ساهم في توفير الأجهزة الطبية للمرضى غير القادرين</h2>
+      <p class="muted-note">
+        دعم الحالات المحتاجة لأجهزة منظمات القلب ومضخات الأنسولين والأجهزة التعويضية.
+      </p>
+
+      <div class="hospitals-grid">
+        <div class="hosp-box">
+          <h4>مؤسسة مجدي يعقوب للقلب</h4>
+          <small>دعم عمليات زراعة منظمات النبض - 85%</small>
+          <div class="progress-track"><div class="progress-fill pct-85"></div></div>
+          <h5>المتوفر في المستشفى</h5>
+          <ul class="hosp-list"><li>منظمات ضربات القلب</li><li>أجهزة متابعة القلب</li><li>عمليات القسطرة</li></ul>
+          <h5>طريقة التبرع</h5>
+          <ul class="hosp-list donate-how"><li>تحويل بنكي: حساب رقم 1234 5678 9012 (مثال)</li><li>موقع التبرع: example-heart.org (مثال)</li><li>الخط الساخن: 16000 (مثال)</li></ul>
+          <small class="fake-note">بيانات تجريبية للمثال فقط</small>
+        </div>
+
+        <div class="hosp-box">
+          <h4>المعهد القومي للسكر والغدد الصماء</h4>
+          <small>توفير مضخات الأنسولين للأطفال - 72%</small>
+          <div class="progress-track"><div class="progress-fill pct-72"></div></div>
+          <h5>المتوفر في المستشفى</h5>
+          <ul class="hosp-list"><li>مضخات الأنسولين</li><li>أجهزة قياس السكر المستمر</li><li>شرائط وأقلام الأنسولين</li></ul>
+          <h5>طريقة التبرع</h5>
+          <ul class="hosp-list donate-how"><li>تحويل بنكي: حساب رقم 2345 6789 0123 (مثال)</li><li>موقع التبرع: example-diabetes.org (مثال)</li><li>واتساب التبرع: 0100 000 0000 (مثال)</li></ul>
+          <small class="fake-note">بيانات تجريبية للمثال فقط</small>
+        </div>
+
+        <div class="hosp-box">
+          <h4>مستشفيات قصر العيني ومركز الكلى</h4>
+          <small>دعم الأجهزة الطبية والمتابعة - 78%</small>
+          <div class="progress-track"><div class="progress-fill pct-78"></div></div>
+          <h5>المتوفر في المستشفى</h5>
+          <ul class="hosp-list"><li>أجهزة غسيل الكلى</li><li>الكلى الصناعية والمتابعة</li><li>أجهزة المتابعة الدورية</li></ul>
+          <h5>طريقة التبرع</h5>
+          <ul class="hosp-list donate-how"><li>تحويل بنكي: حساب رقم 3456 7890 1234 (مثال)</li><li>موقع التبرع: example-kidney.org (مثال)</li><li>مكتب التبرعات: 02 0000 0000 (مثال)</li></ul>
+          <small class="fake-note">بيانات تجريبية للمثال فقط</small>
+        </div>
+      </div>
+
+  
+  </main>
+
+<footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+  
+  <script>
+    (function () {
+      var dm = document.getElementById("darkModeToggle");
+      if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+      dm.addEventListener("change", function () { localStorage.setItem("sc_dark", dm.checked ? "1" : "0"); });
+    })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>

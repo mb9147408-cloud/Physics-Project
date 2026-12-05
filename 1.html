@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرعايه الذكيه - تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="1.CSS" />
+  <style>
+   
+
+    /* الهيدر */
+    header.topbar {
+      background: rgba(10, 28, 56, 0.88) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--panel-border) !important;
+      box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35) !important;
+      margin-bottom: 24px !important;
+    }
+
+    header.topbar .brand-logo {
+      background: rgba(56, 189, 248, 0.15) !important;
+      color: #38BDF8 !important;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header.topbar .brand-title {
+      color: #FFFFFF !important;
+    }
+
+    header.topbar .mode-toggle-btn {
+      background: rgba(15, 42, 82, 0.9) !important;
+      color: #E6F0FF !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    }
+
+    /* البانر العلوي بلون واحد كما طلبت */
+    .hero-banner {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-block: 8px 18px !important;
+      background: var(--panel-bg) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(56, 189, 248, 0.32) !important;
+      border-radius: 18px !important;
+      padding: 28px 32px !important;
+      box-shadow: 0 16px 36px rgba(2, 8, 23, 0.45) !important;
+    }
+
+    .hero-banner .badge-live {
+      background: rgba(255, 255, 255, 0.92) !important;
+      color: #0A254E !important;
+    }
+
+    .hero-banner h1 {
+      color: #FFFFFF !important;
+    }
+
+    .hero-banner p {
+      color: #DCEBFC !important;
+    }
+
+    /* مستطيل بيانات ملف المريض والجهاز */
+    .card.login-container {
+      width: 100% !important;
+      max-width: 720px !important;
+      margin-inline: auto !important;
+      background: var(--panel-bg) !important;
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border) !important;
+      border-radius: 20px !important;
+      padding: 28px 32px !important;
+      box-shadow: 0 20px 46px rgba(2, 8, 23, 0.55) !important;
+      color: var(--text-light) !important;
+    }
+
+    .card.login-container .form-title {
+      color: #FFFFFF !important;
+      font-size: 1.25rem !important;
+      margin-bottom: 20px !important;
+    }
+
+    .card.login-container .field label,
+    .card.login-container .field-label {
+      color: #DCEBFC !important;
+      font-weight: 700 !important;
+    }
+
+    .card.login-container .field input {
+      background: var(--input-bg) !important;
+      border: 1px solid var(--input-border) !important;
+      color: #FFFFFF !important;
+      border-radius: 10px !important;
+      padding: 12px 14px !important;
+    }
+
+    .card.login-container .field input::placeholder {
+      color: var(--text-sub) !important;
+      opacity: 0.85;
+    }
+
+    .card.login-container .field input:focus {
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+    }
+
+    .card.login-container .device-choice {
+      background: var(--input-bg) !important;
+      border: 1px solid var(--input-border) !important;
+      color: #FFFFFF !important;
+      border-radius: 14px !important;
+    }
+
+    .card.login-container .device-choice small {
+      color: var(--text-sub) !important;
+    }
+
+    body:has(#devPacemaker:checked) .card.login-container .choice-pacemaker,
+    body:has(#devInsulin:checked) .card.login-container .choice-insulin,
+    body:has(#devKidney:checked) .card.login-container .choice-kidney {
+      background: rgba(14, 165, 233, 0.24) !important;
+      border-color: #38BDF8 !important;
+    }
+
+    .card.login-container .btn-primary-full {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7) !important;
+      color: #FFFFFF !important;
+      border-radius: 12px !important;
+      padding: 13px 18px !important;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35) !important;
+    }
+
+    .card.login-container .btn-primary-full:hover {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9) !important;
+    }
+
+    footer {
+      background: rgba(10, 28, 56, 0.88) !important;
+      color: var(--text-sub) !important;
+      border-top: 1px solid var(--panel-border) !important;
+    }
+
+    @media (max-width: 600px) {
+      .card.login-container {
+        padding: 20px 16px !important;
+      }
+      .hero-banner {
+        padding: 22px 18px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="darkModeToggle" class="state-input" />
+  <input type="radio" name="implantDevice" id="devPacemaker" class="state-input" checked />
+  <input type="radio" name="implantDevice" id="devInsulin" class="state-input" />
+  <input type="radio" name="implantDevice" id="devKidney" class="state-input" />
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="1.html" class="brand">
+        <span class="brand-logo">🩺</span>
+        <span class="brand-title">الرعايه الذكيه</span>
+      </a>
+
+      <nav class="nav-links">
+
+        <label for="darkModeToggle" class="mode-toggle-btn">
+          <span class="mode-text-light"> الوضع الفاتح</span>
+          <span class="mode-text-dark" > الوضع الداكن</span>
+        </label>
+      </nav>
+      
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="entry-layout" id="entrySection">
+      <!-- البانر العلوي بلون واحد كما طلبت -->
+      <div class="info-container">
+        <div class="hero-banner">
+          <span class="badge-live">● محاكاة فيزيائية وأمنية مباشرة</span>
+          <h1>متابعة ذكية ولحظية لأجهزتك الطبية المزروعة</h1>
+          <p>
+            منصة متكاملة لمراقبة الأجهزة الطبية المزروعة وفهم آلية عملها، مع عرض تفاعلي ثلاثي الأبعاد،
+            ومتابعة المؤشرات الحيوية والتنبيهات الفورية وجدولة الكشوفات.
+          </p>
+        </div>
+      </div>
+
+      <!-- مستطيل بيانات المريض والجهاز -->
+      <div class="card login-container">
+        <h2 class="form-title">بيانات ملف المريض والجهاز</h2>
+
+        <div class="field">
+          <label for="patientName">اسم المريض الكامل</label>
+          <input type="text" id="patientName" placeholder="اكتب اسم المريض" />
+        </div>
+
+        <div class="field">
+          <label for="patientPhone">رقم الموبايل للتنبيهات</label>
+          <input type="tel" id="patientPhone" placeholder="01012345678" />
+        </div>
+
+        <div class="field">
+          <label for="encryptionKey">رقم التشفير الخاص بالجهاز (Encryption ID)</label>
+          <input type="text" id="encryptionKey" placeholder="ENC-7842-PM" />
+        </div>
+
+        <div class="field">
+          <span class="field-label">اختر نوع الجهاز الطبي المزروع</span>
+          <div class="device-picker">
+            <label for="devPacemaker" class="device-choice choice-pacemaker">
+              <span class="d-icon">❤️</span>
+              <b>منظم ضربات القلب</b>
+              <small>Pacemaker</small>
+            </label>
+            <label for="devInsulin" class="device-choice choice-insulin">
+              <span class="d-icon">💧</span>
+              <b>مضخة الأنسولين</b>
+              <small>Insulin Pump</small>
+            </label>
+            <label for="devKidney" class="device-choice choice-kidney">
+              <span class="d-icon">☘</span>
+              <b>الكلية المزروعة / الصناعية</b>
+              <small>Artificial Kidney</small>
+            </label>
+          </div>
+        </div>
+
+        <p id="loginError" class="login-error" hidden>⚠️ من فضلك أدخل اسم المريض ورقم الموبايل ورقم التشفير أولاً للمتابعة.</p>
+        <button type="button" id="loginBtn" class="btn-primary-full">دخول وعرض لوحة المتابعة ←</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 رعاية الذكية - منصة محاكاة تعليمية لمراقبة الأجهزة الطبية المزروعة</div>
+    <div>إنشاء وتصميم: أروى هشام، سلمى عرفة، سارة نادي، مريم محمد بدوي، ملك، وهبة</div>
+  </footer>
+
+  <script>
+    (function () {
+      var dm = document.getElementById("darkModeToggle");
+      if (localStorage.getItem("sc_dark") === "1") dm.checked = true;
+      dm.addEventListener("change", function () {
+        localStorage.setItem("sc_dark", dm.checked ? "1" : "0");
+      });
+
+      localStorage.removeItem("sc_logged");
+      localStorage.removeItem("sc_name");
+      localStorage.removeItem("sc_phone");
+      localStorage.removeItem("sc_enc");
+      localStorage.removeItem("sc_dev");
+
+      document.getElementById("loginBtn").addEventListener("click", function () {
+        var name = document.getElementById("patientName").value.trim();
+        var phone = document.getElementById("patientPhone").value.trim();
+        var enc = document.getElementById("encryptionKey").value.trim();
+        var err = document.getElementById("loginError");
+
+        if (!name || !phone || !enc) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+
+        var dev = "devPacemaker";
+        var targetPage = "2.html";
+
+        if (document.getElementById("devInsulin").checked) {
+          dev = "devInsulin";
+          targetPage = "21.html";
+        } else if (document.getElementById("devKidney").checked) {
+          dev = "devKidney";
+          targetPage = "22.html";
+        }
+
+        localStorage.setItem("sc_logged", "1");
+        localStorage.setItem("sc_name", name);
+        localStorage.setItem("sc_phone", phone);
+        localStorage.setItem("sc_enc", enc);
+        localStorage.setItem("sc_dev", dev);
+
+        window.location.href = targetPage;
+      });
+    })();
+  </script>
+  <script src="i18n.js" defer></script>
+</body>
+</html>
